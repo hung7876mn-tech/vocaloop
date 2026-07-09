@@ -1,0 +1,687 @@
+/* sb = skill breakdown */
+.sb-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, rgba(17, 24, 39, 0.95), rgba(0, 0, 0, 0.98));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    color: #f3f4f6;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.sb-modal-overlay.active {
+    opacity: 1;
+}
+
+.sb-modal-overlay.closing {
+    opacity: 0;
+}
+
+/* Background Effects */
+.sb-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sb-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(147, 197, 253, 0.6);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(147, 197, 253, 0.8);
+    animation: floatParticle 15s infinite linear;
+    will-change: transform, opacity;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(110vh) scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(50vh) scale(1);
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Generate random particle positions and delays using nth-child */
+.sb-particle:nth-child(1) {
+    left: 10%;
+    animation-duration: 12s;
+    animation-delay: 0s;
+}
+
+.sb-particle:nth-child(2) {
+    left: 20%;
+    animation-duration: 15s;
+    animation-delay: -2s;
+    background: rgba(167, 139, 250, 0.5);
+}
+
+.sb-particle:nth-child(3) {
+    left: 30%;
+    animation-duration: 10s;
+    animation-delay: -5s;
+}
+
+.sb-particle:nth-child(4) {
+    left: 40%;
+    animation-duration: 18s;
+    animation-delay: -1s;
+}
+
+.sb-particle:nth-child(5) {
+    left: 50%;
+    animation-duration: 14s;
+    animation-delay: -7s;
+    background: rgba(167, 139, 250, 0.5);
+}
+
+.sb-particle:nth-child(6) {
+    left: 60%;
+    animation-duration: 11s;
+    animation-delay: -3s;
+}
+
+.sb-particle:nth-child(7) {
+    left: 70%;
+    animation-duration: 16s;
+    animation-delay: -8s;
+}
+
+.sb-particle:nth-child(8) {
+    left: 80%;
+    animation-duration: 13s;
+    animation-delay: -4s;
+    background: rgba(167, 139, 250, 0.5);
+}
+
+.sb-particle:nth-child(9) {
+    left: 90%;
+    animation-duration: 17s;
+    animation-delay: -6s;
+}
+
+.sb-particle:nth-child(10) {
+    left: 15%;
+    animation-duration: 14s;
+    animation-delay: -9s;
+}
+
+.sb-particle:nth-child(11) {
+    left: 25%;
+    animation-duration: 19s;
+    animation-delay: -1s;
+}
+
+.sb-particle:nth-child(12) {
+    left: 35%;
+    animation-duration: 12s;
+    animation-delay: -11s;
+    background: rgba(167, 139, 250, 0.5);
+}
+
+.sb-particle:nth-child(13) {
+    left: 65%;
+    animation-duration: 15s;
+    animation-delay: -12s;
+}
+
+.sb-particle:nth-child(14) {
+    left: 75%;
+    animation-duration: 20s;
+    animation-delay: -2s;
+}
+
+.sb-particle:nth-child(15) {
+    left: 85%;
+    animation-duration: 16s;
+    animation-delay: -14s;
+    background: rgba(167, 139, 250, 0.5);
+}
+
+.sb-neural-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 60%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Modal Content Container */
+.sb-modal-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 760px;
+    /* Reduced from 900px */
+    padding: 1.5rem;
+    /* Reduced from 2rem */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sb-modal-overlay.active .sb-modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Header */
+.sb-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    /* Reduced from 3rem */
+    animation: slideDown 0.6s ease-out forwards;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.sb-title {
+    font-size: 1.8rem;
+    /* Reduced from 2.25rem */
+    font-weight: 800;
+    margin: 0 0 0.5rem 0;
+    /* Reduced margin */
+    background: linear-gradient(135deg, #e0e7ff 0%, #a5b4fc 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.sb-subtitle {
+    font-size: 1rem;
+    /* Reduced from 1.1rem */
+    color: #9ca3af;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Brain Zone */
+.sb-brain-zone {
+    position: relative;
+    width: 320px;
+    /* Reduced from 400px */
+    height: 320px;
+    /* Reduced from 400px */
+    margin-bottom: 2rem;
+    /* Reduced from 3rem */
+    perspective: 1000px;
+}
+
+.sb-center-node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    /* Reduced from 100px */
+    height: 80px;
+    /* Reduced from 100px */
+    background: radial-gradient(circle at center, #312e81, #1e1b4b);
+    border: 2px solid rgba(99, 102, 241, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    /* Reduced from 1.25rem */
+    font-weight: 700;
+    color: #c7d2fe;
+    box-shadow: 0 0 40px rgba(79, 70, 229, 0.4);
+    z-index: 10;
+}
+
+.sb-pulse-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid rgba(99, 102, 241, 0.8);
+    animation: sbPulse 3s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes sbPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+/* Skill Nodes */
+.sb-skill-node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    transition: transform 0.3s;
+    transform-origin: center;
+}
+
+.sb-skill-node.sb-node-pos-1 {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -20px);
+}
+
+.sb-skill-node.sb-node-pos-2 {
+    top: 50%;
+    right: -20px;
+    transform: translate(50%, -50%);
+}
+
+.sb-skill-node.sb-node-pos-3 {
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 20px);
+}
+
+.sb-skill-node.sb-node-pos-4 {
+    top: 50%;
+    left: -20px;
+    transform: translate(-50%, -50%);
+}
+
+.sb-node-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.sb-node-info {
+    text-align: center;
+    min-width: 120px;
+    z-index: 2;
+}
+
+.sb-node-name {
+    display: block;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    color: #e5e7eb;
+}
+
+.sb-node-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Connectors */
+.sb-skill-node::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.1), transparent);
+    pointer-events: none;
+}
+
+.sb-node-pos-1::before {
+    width: 2px;
+    height: 110px;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, currentColor, transparent);
+}
+
+.sb-node-pos-2::before {
+    width: 110px;
+    height: 2px;
+    right: 60px;
+    top: 22px;
+    background: linear-gradient(to left, currentColor, transparent);
+}
+
+.sb-node-pos-3::before {
+    width: 2px;
+    height: 110px;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to top, currentColor, transparent);
+}
+
+.sb-node-pos-4::before {
+    width: 110px;
+    height: 2px;
+    left: 60px;
+    top: 22px;
+    background: linear-gradient(to right, currentColor, transparent);
+}
+
+
+/* Node Types */
+.node-strong .sb-node-dot {
+    background: radial-gradient(circle at center, #10b981, #047857);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.5);
+    border: 2px solid #34d399;
+}
+
+.node-strong .sb-node-tag {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.node-strong {
+    color: rgba(16, 185, 129, 0.5);
+}
+
+/* Connector color via currentColor */
+
+.node-weak .sb-node-dot {
+    background: radial-gradient(circle at center, #f59e0b, #b45309);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+    border: 2px solid #fbbf24;
+    animation: nodeVibrate 3s infinite ease-in-out;
+}
+
+.node-weak .sb-node-name {
+    color: #fcd34d;
+}
+
+.node-weak .sb-node-tag {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.node-weak {
+    color: rgba(245, 158, 11, 0.3);
+}
+
+/* Connector color */
+
+@keyframes nodeVibrate {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+    }
+
+    50% {
+        transform: scale(0.95);
+        box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+    }
+}
+
+.node-neutral .sb-node-dot {
+    background: radial-gradient(circle at center, #4b5563, #374151);
+    box-shadow: 0 0 10px rgba(75, 85, 99, 0.3);
+    border: 2px solid #6b7280;
+    opacity: 0.6;
+}
+
+.node-neutral .sb-node-name {
+    color: #9ca3af;
+}
+
+.node-neutral {
+    color: rgba(75, 85, 99, 0.3);
+}
+
+/* Insights Panel */
+.sb-insights-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    margin-bottom: 2.5rem;
+}
+
+.sb-insight-card {
+    background: rgba(31, 41, 55, 0.5);
+    border: 1px solid rgba(75, 85, 99, 0.5);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sb-insight-card:hover {
+    transform: translateY(-2px);
+}
+
+.sb-card-icon {
+    font-size: 2rem;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.sb-card-content h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    color: #f3f4f6;
+}
+
+.sb-diag-text {
+    font-size: 0.95rem;
+    color: #d1d5db;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.5;
+}
+
+.sb-impact-text {
+    font-size: 0.9rem;
+    margin: 0;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.text-green {
+    color: #a7f3d0;
+    border-left: 3px solid #10b981;
+}
+
+.text-green strong {
+    color: #34d399;
+}
+
+.text-orange {
+    color: #fde68a;
+    border-left: 3px solid #f59e0b;
+}
+
+.text-orange strong {
+    color: #fbbf24;
+}
+
+.card-positive {
+    border-color: rgba(16, 185, 129, 0.2);
+    box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.05);
+}
+
+.card-bottleneck {
+    border-color: rgba(245, 158, 11, 0.2);
+    box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.05);
+}
+
+/* Actions */
+.sb-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.sb-btn {
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 400px;
+}
+
+.sb-btn-primary {
+    background: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+}
+
+.sb-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 63, 94, 0.6);
+}
+
+.sb-btn-secondary {
+    background: transparent;
+    color: #9ca3af;
+    border: 1px solid rgba(156, 163, 175, 0.3);
+}
+
+.sb-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e5e7eb;
+}
+
+/* Home wrapper modifying blur */
+.home-skill-breakdown-active .dashboard-header,
+.home-skill-breakdown-active .ai-coach-panel,
+.home-skill-breakdown-active .section-title,
+.home-skill-breakdown-active .quick-actions,
+.home-skill-breakdown-active .learning-path-section,
+/* Adding catch-all for Home content children if specific classes miss something */
+.home-skill-breakdown-active>div>div {
+    transition: all 0.5s ease-in-out;
+    filter: blur(6px) brightness(0.6);
+    transform: scale(0.98);
+}
+
+/* Ensure the portal overlay covers everything */
+.sb-modal-overlay {
+    z-index: 99999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sb-insights-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .sb-brain-zone {
+        width: 300px;
+        height: 300px;
+    }
+
+    .sb-skill-node.sb-node-pos-1 {
+        transform: translate(-50%, -10px);
+    }
+
+    .sb-skill-node.sb-node-pos-2 {
+        transform: translate(30%, -50%);
+    }
+
+    .sb-skill-node.sb-node-pos-3 {
+        transform: translate(-50%, 10px);
+    }
+
+    .sb-skill-node.sb-node-pos-4 {
+        transform: translate(-30%, -50%);
+    }
+
+    .sb-node-pos-1::before {
+        height: 75px;
+    }
+
+    .sb-node-pos-2::before {
+        width: 75px;
+        right: 40px;
+    }
+
+    .sb-node-pos-3::before {
+        height: 75px;
+        bottom: 40px;
+    }
+
+    .sb-node-pos-4::before {
+        width: 75px;
+        left: 40px;
+    }
+
+    /* Disable vibrate on mobile for better performance */
+    .node-weak .sb-node-dot {
+        animation: none;
+        transform: scale(0.95);
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+    }
+
+    .sb-modal-content {
+        padding: 1rem;
+    }
+
+    .sb-title {
+        font-size: 1.75rem;
+    }
+}

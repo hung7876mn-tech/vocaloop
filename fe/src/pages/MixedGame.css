@@ -1,0 +1,491 @@
+/* ============================================
+   MIXED GAME — Multi-Type Challenge
+   ============================================ */
+
+/* === HUD Bar === */
+.mx-hud {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 12px;
+}
+
+.mx-hud-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mx-score-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #fffbeb;
+    color: #f59e0b;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    border: 1px solid #fde68a;
+}
+
+.mx-step {
+    font-size: 14px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.mx-hud-center {
+    flex: 1;
+    margin: 0 16px;
+}
+
+.mx-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.mx-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f472b6, #a855f7);
+    border-radius: 8px;
+    transition: width 0.5s ease;
+}
+
+.mx-hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mx-lives {
+    display: flex;
+    gap: 2px;
+}
+
+.mx-heart {
+    font-size: 18px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mx-heart.lost {
+    filter: grayscale(1);
+    opacity: 0.25;
+    transform: scale(0.7);
+}
+
+.mx-timer {
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* === Type Badge === */
+.mx-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.mx-type-badge.quiz {
+    background: #eff6ff;
+    color: #3b82f6;
+    border: 1px solid #bfdbfe;
+}
+
+.mx-type-badge.typing {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+.mx-type-badge.listening {
+    background: #fef3c7;
+    color: #d97706;
+    border: 1px solid #fde68a;
+}
+
+.mx-type-badge.reverse {
+    background: #f5f3ff;
+    color: #7c3aed;
+    border: 1px solid #ddd6fe;
+}
+
+/* === Question Card Container === */
+.mx-card {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    border-radius: 24px;
+    padding: 36px 32px 28px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+/* === Quiz Layout === */
+.mx-question-text {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1e293b;
+    text-align: center;
+    margin: 4px 0;
+}
+
+.mx-question-sub {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.mx-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.mx-option {
+    padding: 16px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    cursor: pointer;
+    color: #1e293b;
+    box-shadow: 0 2px 0 #e2e8f0;
+    transition: all 0.15s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mx-option:hover:not(:disabled) {
+    border-color: #a78bfa;
+    background: #faf5ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(139, 92, 246, 0.12);
+}
+
+.mx-option-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: #94a3b8;
+    background: #f1f5f9;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mx-option.correct {
+    border-color: #86efac;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.mx-option.correct .mx-option-num {
+    background: #22c55e;
+    color: white;
+}
+
+.mx-option.wrong {
+    border-color: #fca5a5;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    animation: mxShake 0.4s ease;
+}
+
+.mx-option.wrong .mx-option-num {
+    background: #ef4444;
+    color: white;
+}
+
+.mx-option.dimmed {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+@keyframes mxShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-3px);
+    }
+}
+
+/* === Typing / Listening Layout === */
+.mx-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.mx-prompt-label {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.mx-prompt-text {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1e293b;
+    text-align: center;
+}
+
+.mx-audio-btn {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: 0 5px 0 #b45309, 0 8px 20px rgba(245, 158, 11, 0.3);
+    transition: all 0.15s;
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.mx-audio-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #b45309, 0 10px 24px rgba(245, 158, 11, 0.35);
+}
+
+.mx-audio-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #b45309;
+}
+
+.mx-audio-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.mx-input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.mx-input {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 22px;
+    font-weight: 600;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+    text-align: center;
+    outline: none;
+    background: #fafafa;
+    transition: all 0.2s;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.mx-input:focus {
+    border-color: #a78bfa;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.1);
+}
+
+.mx-input.correct {
+    border-color: #22c55e;
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.mx-input.incorrect {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.mx-answer-reveal {
+    text-align: center;
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 15px;
+    animation: lgFadeIn 0.3s ease;
+}
+
+.mx-check-btn {
+    padding: 14px 40px;
+    background: linear-gradient(to bottom, #a855f7, #9333ea);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #7e22ce;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+}
+
+.mx-check-btn:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #9333ea, #7e22ce);
+    transform: translateY(-1px);
+}
+
+.mx-check-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #7e22ce;
+}
+
+.mx-check-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* === Info Tags === */
+.mx-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mx-phonetic {
+    font-size: 15px;
+    color: #64748b;
+    font-family: 'Courier New', monospace;
+    background: #f1f5f9;
+    padding: 3px 12px;
+    border-radius: 16px;
+}
+
+.mx-pos-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #7c3aed;
+    background: #f5f3ff;
+    padding: 3px 10px;
+    border-radius: 16px;
+    border: 1px solid #ddd6fe;
+}
+
+/* === Footer === */
+.mx-footer {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.mx-footer-btn {
+    background: none;
+    border: 2px solid #e2e8f0;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mx-footer-btn:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .mx-card {
+        padding: 24px 20px 20px;
+        border-radius: 20px;
+    }
+
+    .mx-options {
+        grid-template-columns: 1fr;
+    }
+
+    .mx-question-text {
+        font-size: 26px;
+    }
+
+    .mx-hud {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 6px;
+    }
+
+    .mx-hud-center {
+        order: 4;
+        width: 100%;
+        margin: 4px 0 0;
+    }
+
+    .mx-audio-btn {
+        width: 76px;
+        height: 76px;
+        font-size: 28px;
+    }
+
+    .mx-input {
+        font-size: 18px;
+        padding: 14px 16px;
+    }
+}

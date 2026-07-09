@@ -1,0 +1,379 @@
+/* ============================================
+   LISTENING GAME — Single Focus Recall Card
+   ============================================ */
+
+/* === HUD Bar === */
+.lg-hud {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    margin-bottom: 28px;
+}
+
+.lg-hud-left,
+.lg-hud-right {
+    display: flex;
+    align-items: center;
+}
+
+.lg-step {
+    font-size: 15px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.lg-hud-center {
+    flex: 1;
+    margin: 0 16px;
+}
+
+.lg-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.lg-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+    border-radius: 8px;
+    transition: width 0.4s ease;
+}
+
+.lg-timer {
+    font-size: 15px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* === Learning Card === */
+.lg-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 28px;
+    padding: 40px 32px 32px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+/* === Audio Button === */
+.lg-audio-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 0 6px 0 #0369a1, 0 8px 24px rgba(14, 165, 233, 0.3);
+    transition: all 0.15s;
+    margin-bottom: 4px;
+}
+
+.lg-audio-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #0369a1, 0 12px 28px rgba(14, 165, 233, 0.35);
+}
+
+.lg-audio-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #0369a1;
+}
+
+.lg-audio-icon {
+    font-size: 36px;
+}
+
+.lg-audio-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+}
+
+/* Replay badge */
+.lg-replay-btn {
+    background: none;
+    border: none;
+    color: #0ea5e9;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.lg-replay-btn:hover {
+    background: #f0f9ff;
+}
+
+/* === Info Tags === */
+.lg-info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.lg-phonetic {
+    font-size: 16px;
+    color: #64748b;
+    font-family: 'Courier New', monospace;
+    background: #f1f5f9;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+.lg-pos-tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #7c3aed;
+    background: #f5f3ff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #ddd6fe;
+}
+
+/* === Input Area === */
+.lg-input-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.lg-input {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 22px;
+    font-weight: 600;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+    text-align: center;
+    outline: none;
+    background: #fafafa;
+    transition: all 0.2s;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.lg-input:focus {
+    border-color: #0ea5e9;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+}
+
+.lg-input.correct {
+    border-color: #58cc02;
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.lg-input.incorrect {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.lg-answer {
+    text-align: center;
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 4px;
+    animation: lgFadeIn 0.3s ease;
+}
+
+/* === Hint & Example === */
+.lg-hint {
+    text-align: center;
+    font-size: 16px;
+    color: #f59e0b;
+    background: #fffbeb;
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: 1px solid #fde68a;
+    font-weight: 500;
+    width: 100%;
+    animation: lgFadeIn 0.3s ease;
+}
+
+.lg-example {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    font-style: italic;
+    background: #f8fafc;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    line-height: 1.6;
+    animation: lgFadeIn 0.3s ease;
+}
+
+@keyframes lgFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Actions === */
+.lg-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.lg-action-btn {
+    background: #f1f5f9;
+    border: 2px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lg-action-btn:hover:not(:disabled) {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.lg-action-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.lg-check-btn {
+    padding: 12px 36px;
+    background: linear-gradient(to bottom, #58cc02, #46a302);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #3a8c01;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+}
+
+.lg-check-btn:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #4db801, #3a8c01);
+    transform: translateY(-1px);
+}
+
+.lg-check-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #3a8c01;
+}
+
+.lg-check-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* === Footer === */
+.lg-footer {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.lg-footer-btn {
+    background: none;
+    border: 2px solid #e2e8f0;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lg-footer-btn:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .lg-card {
+        padding: 28px 20px 24px;
+        border-radius: 20px;
+    }
+
+    .lg-audio-btn {
+        width: 80px;
+        height: 80px;
+    }
+
+    .lg-audio-icon {
+        font-size: 28px;
+    }
+
+    .lg-input {
+        font-size: 18px;
+        padding: 14px 16px;
+    }
+
+    .lg-hud {
+        padding: 10px 14px;
+    }
+
+    .lg-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .lg-check-btn {
+        width: 100%;
+    }
+}

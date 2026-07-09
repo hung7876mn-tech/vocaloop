@@ -1,0 +1,686 @@
+/* ===========================
+   ONBOARDING FLOW — PREMIUM UI
+   =========================== */
+
+/* Full-screen overlay */
+.ob-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+/* Animated background orbs */
+.ob-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+    animation: ob-float 8s ease-in-out infinite alternate;
+}
+
+.ob-orb-1 {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, #a78bfa, transparent);
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.ob-orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #34d399, transparent);
+    bottom: -80px;
+    right: -80px;
+    animation-delay: -4s;
+}
+
+@keyframes ob-float {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(30px, 20px) scale(1.08);
+    }
+}
+
+/* Main card */
+.ob-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 640px;
+    padding: 36px 40px 40px;
+    box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* Header */
+.ob-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ob-mascot {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 205, 156, 0.5);
+    box-shadow: 0 0 20px rgba(0, 205, 156, 0.3);
+}
+
+.ob-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    background: linear-gradient(90deg, #a78bfa, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ob-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+}
+
+/* Progress bar */
+.ob-progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ob-progress-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.ob-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a78bfa, #34d399);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+
+.ob-progress-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+/* Body */
+.ob-body {
+    animation: ob-fadeIn 0.35s ease;
+}
+
+@keyframes ob-fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ob-fade-in {
+    animation: ob-fadeIn 0.35s ease;
+}
+
+.ob-step-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.ob-step-desc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0 0 24px;
+    line-height: 1.5;
+}
+
+/* STEP 1 — Level grid */
+.ob-level-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ob-level-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #fff;
+}
+
+.ob-level-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ob-level-card.selected {
+    background: rgba(var(--accent-rgb, 167, 139, 250), 0.12);
+    border-color: var(--accent, #a78bfa);
+    box-shadow: 0 0 0 2px var(--accent, #a78bfa), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.ob-level-emoji {
+    font-size: 22px;
+    margin-bottom: 2px;
+}
+
+.ob-level-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ob-level-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+}
+
+.ob-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    background: var(--accent, #a78bfa);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ob-hint {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 24px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border-left: 3px solid rgba(251, 191, 36, 0.5);
+}
+
+/* STEP 2 — Habits */
+.ob-section {
+    margin-bottom: 24px;
+}
+
+.ob-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ob-time-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.ob-time-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 14px 10px;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+    color: #fff;
+}
+
+.ob-time-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.ob-time-card.selected {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: #34d399;
+    box-shadow: 0 0 0 2px #34d399;
+}
+
+.ob-time-emoji {
+    font-size: 20px;
+}
+
+.ob-time-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ob-time-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* Toggle */
+.ob-reminder-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.ob-toggle {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+}
+
+.ob-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.ob-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.ob-toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 4px;
+    bottom: 4px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.ob-toggle input:checked+.ob-toggle-slider {
+    background: #34d399;
+}
+
+.ob-toggle input:checked+.ob-toggle-slider::before {
+    transform: translateX(20px);
+}
+
+.ob-toggle-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.ob-time-picker {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ob-time-picker-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ob-select {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #fff;
+    font-size: 14px;
+    width: 150px;
+}
+
+.ob-select option {
+    background: #1e1b4b;
+}
+
+/* Actions */
+.ob-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.ob-btn-primary {
+    background: linear-gradient(135deg, #a78bfa, #34d399);
+    border: none;
+    border-radius: 14px;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f0c29;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(167, 139, 250, 0.35);
+}
+
+.ob-btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(167, 139, 250, 0.45);
+}
+
+.ob-btn-primary:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.ob-btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ob-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ob-btn-full {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* STEP 3 — Analyze */
+.ob-analyze {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12px 0;
+    gap: 16px;
+}
+
+.ob-mascot-lg {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 205, 156, 0.5);
+    box-shadow: 0 0 30px rgba(0, 205, 156, 0.35);
+}
+
+.ob-bounce {
+    animation: ob-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes ob-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.ob-brain-ring {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 2px solid rgba(167, 139, 250, 0.3);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ob-ring 2s linear infinite;
+}
+
+@keyframes ob-ring {
+    from {
+        transform: translate(-50%, -50%) scale(0.9) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1.4) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.ob-analyze-mascot {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.ob-analyze-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.ob-analyze-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.ob-analyze-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a78bfa, #34d399);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+}
+
+.ob-analyze-pct {
+    font-size: 13px;
+    font-weight: 700;
+    color: #34d399;
+    min-width: 36px;
+    text-align: right;
+}
+
+.ob-analyze-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+.ob-analyze-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s;
+}
+
+.ob-analyze-step.done {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ob-step-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11px;
+    transition: all 0.3s;
+}
+
+.ob-analyze-step.done .ob-step-dot {
+    background: #34d399;
+    color: #0f0c29;
+    font-weight: 700;
+}
+
+/* STEP 3 result */
+.ob-result-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ob-result-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.ob-result-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.ob-plan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ob-plan-card {
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ob-plan-card.blue {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.ob-plan-card.green {
+    background: rgba(52, 211, 153, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.ob-plan-card.purple {
+    background: rgba(167, 139, 250, 0.15);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.ob-plan-card.orange {
+    background: rgba(251, 146, 60, 0.15);
+    border: 1px solid rgba(251, 146, 60, 0.25);
+}
+
+.ob-plan-icon {
+    font-size: 22px;
+}
+
+.ob-plan-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.ob-plan-value {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Prediction block */
+.ob-prediction {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 8px;
+}
+
+.ob-prediction-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ob-prediction-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+}
+
+.ob-prediction-days {
+    color: #34d399;
+    font-size: 17px;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+    .ob-card {
+        padding: 24px 20px 28px;
+    }
+
+    .ob-level-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ob-time-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ob-plan-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

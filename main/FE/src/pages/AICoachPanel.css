@@ -1,0 +1,538 @@
+﻿/* ========================================
+   AI COACH PANEL — Enhanced Visual Design
+   ======================================== */
+
+.ai-coach-panel {
+    margin: 18px 0 24px;
+    padding: 28px 28px 24px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(246, 250, 255, 0.95) 52%, rgba(243, 250, 246, 0.92) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+}
+
+.ai-coach-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 90% 12%, rgba(96, 165, 250, 0.09) 0%, transparent 50%), radial-gradient(circle at 8% 100%, rgba(74, 222, 128, 0.07) 0%, transparent 44%);
+    pointer-events: none;
+}
+
+/* --- Header --- */
+.acp-header-compact {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.acp-header-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.acp-title-compact-wrap {
+    min-width: 0;
+    flex: 1;
+}
+
+.acp-title-compact {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.35;
+    letter-spacing: 0.1px;
+}
+
+.acp-meta-inline {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.acp-companion-note {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+/* --- Circular Progress --- */
+.acp-circular-progress {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 12px rgba(96, 165, 250, 0.18));
+}
+
+.acp-circle-fill {
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.acp-circle-text {
+    font-size: 14px;
+    font-weight: 800;
+    fill: #334155;
+}
+
+/* --- Motivational Cheer Text --- */
+.acp-progress-cheer {
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #64748b;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(241, 245, 249, 0.8) 0%, rgba(248, 250, 252, 0.8) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    text-align: center;
+}
+
+.acp-progress-cheer.cheer-active {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.9) 0%, rgba(243, 252, 248, 0.9) 100%);
+    color: #2563eb;
+    border-color: rgba(96, 165, 250, 0.15);
+}
+
+.acp-progress-cheer.cheer-done {
+    background: linear-gradient(135deg, rgba(220, 252, 231, 0.6) 0%, rgba(187, 247, 208, 0.4) 100%);
+    color: #059669;
+    border-color: rgba(52, 211, 153, 0.2);
+}
+
+/* --- Task List --- */
+.acp-tasks,
+.acp-tasks-compact {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+/* --- Task Card Base --- */
+.acp-task,
+.acp-task-compact {
+    --task-accent: #94a3b8;
+    --task-accent-bg: rgba(148, 163, 184, 0.06);
+    --task-accent-border: rgba(148, 163, 184, 0.16);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--task-accent-border);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    background: var(--task-accent-bg);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid var(--task-accent);
+}
+
+.acp-task:hover,
+.acp-task-compact:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* --- Task Type Colors --- */
+
+/* Vocabulary = Green */
+.acp-task.task-type-vocab,
+.acp-task-compact.task-type-vocab {
+    --task-accent: #22c55e;
+    --task-accent-bg: rgba(34, 197, 94, 0.05);
+    --task-accent-border: rgba(34, 197, 94, 0.18);
+}
+
+.acp-task.task-type-vocab:hover {
+    --task-accent-bg: rgba(34, 197, 94, 0.08);
+    --task-accent-border: rgba(34, 197, 94, 0.28);
+    box-shadow: 0 12px 28px rgba(34, 197, 94, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* Speaking = Purple */
+.acp-task.task-type-speaking,
+.acp-task-compact.task-type-speaking {
+    --task-accent: #a855f7;
+    --task-accent-bg: rgba(168, 85, 247, 0.04);
+    --task-accent-border: rgba(168, 85, 247, 0.16);
+}
+
+.acp-task.task-type-speaking:hover {
+    --task-accent-bg: rgba(168, 85, 247, 0.07);
+    --task-accent-border: rgba(168, 85, 247, 0.26);
+    box-shadow: 0 12px 28px rgba(168, 85, 247, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* Writing = Orange */
+.acp-task.task-type-writing,
+.acp-task-compact.task-type-writing {
+    --task-accent: #f97316;
+    --task-accent-bg: rgba(249, 115, 22, 0.04);
+    --task-accent-border: rgba(249, 115, 22, 0.16);
+}
+
+.acp-task.task-type-writing:hover {
+    --task-accent-bg: rgba(249, 115, 22, 0.07);
+    --task-accent-border: rgba(249, 115, 22, 0.26);
+    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* SRS = Blue */
+.acp-task.task-type-srs,
+.acp-task-compact.task-type-srs {
+    --task-accent: #3b82f6;
+    --task-accent-bg: rgba(59, 130, 246, 0.04);
+    --task-accent-border: rgba(59, 130, 246, 0.16);
+}
+
+.acp-task.task-type-srs:hover {
+    --task-accent-bg: rgba(59, 130, 246, 0.07);
+    --task-accent-border: rgba(59, 130, 246, 0.26);
+    box-shadow: 0 12px 28px rgba(59, 130, 246, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* --- Done state override --- */
+.acp-task.tone-done,
+.acp-task-compact.tone-done,
+.acp-task.done,
+.acp-task-compact.done {
+    --task-accent: #10b981;
+    --task-accent-bg: rgba(16, 185, 129, 0.06);
+    --task-accent-border: rgba(16, 185, 129, 0.18);
+    opacity: 0.85;
+}
+
+/* In-progress pulsing border */
+.acp-task.tone-in-progress,
+.acp-task-compact.tone-in-progress {
+    animation: task-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes task-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    50% {
+        box-shadow: 0 4px 20px rgba(96, 165, 250, 0.12);
+    }
+}
+
+/* --- Task Emoji Icon --- */
+.acp-task-emoji-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.acp-task:hover .acp-task-emoji-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.task-icon-vocab {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    box-shadow: 0 4px 10px rgba(34, 197, 94, 0.15);
+}
+
+.task-icon-speaking {
+    background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+    box-shadow: 0 4px 10px rgba(168, 85, 247, 0.15);
+}
+
+.task-icon-writing {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.15);
+}
+
+.task-icon-srs {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
+}
+
+/* --- Task Text --- */
+.acp-task-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.acp-task-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.acp-task-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+    line-height: 1.45;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Task Status Badge --- */
+.acp-task-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.acp-task-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    line-height: 1.4;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.acp-task-badge.in-progress {
+    color: #2563eb;
+    border-color: rgba(59, 130, 246, 0.25);
+    background: rgba(219, 234, 254, 0.95);
+    animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.acp-task-badge.done {
+    color: #047857;
+    border-color: transparent;
+    background: rgba(187, 247, 208, 0.95);
+}
+
+.acp-task-progress {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+/* --- Insight Bar --- */
+.acp-insight,
+.acp-insight-inline {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.7) 0%, rgba(243, 252, 248, 0.7) 100%);
+    margin-bottom: 14px;
+}
+
+.acp-insight-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.acp-insight-text {
+    margin: 0;
+    font-size: 12.5px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.acp-highlight {
+    color: #059669;
+}
+
+/* --- Action Buttons --- */
+.acp-actions,
+.acp-actions-compact {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.acp-btn-primary {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14.5px;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    letter-spacing: 0.2px;
+}
+
+.acp-btn-primary:hover {
+    color: #ffffff;
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 12px 32px rgba(99, 102, 241, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+}
+
+.acp-link-secondary {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.acp-link-secondary:hover {
+    color: #1e293b;
+}
+
+/* --- Outline Icons (kept for backward compat) --- */
+.dashboard-outline-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    color: currentColor;
+}
+
+.dashboard-warning-icon {
+    animation: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+}
+
+.dashboard-warning-icon .dashboard-outline-icon {
+    width: 14px;
+    height: 14px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.dashboard-card-icon {
+    animation: none !important;
+    filter: none !important;
+    font-size: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-card-icon .dashboard-outline-icon {
+    width: 18px;
+    height: 18px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* --- Responsive --- */
+@media (max-width: 960px) {
+    .acp-title-compact {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    .ai-coach-panel {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .acp-header-compact {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .acp-circular-progress {
+        align-self: center;
+    }
+
+    .acp-task,
+    .acp-task-compact {
+        min-height: 56px;
+        padding: 10px 12px;
+        border-radius: 14px;
+    }
+
+    .acp-task-emoji-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .acp-task-subtitle {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+
+    .acp-actions,
+    .acp-actions-compact {
+        gap: 10px;
+    }
+
+    .acp-btn-primary {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    .acp-progress-cheer {
+        font-size: 13px;
+    }
+}

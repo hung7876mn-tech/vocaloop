@@ -1,0 +1,342 @@
+/* SRS Settings Modal */
+.settings-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    /* Darker overlay */
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.settings-modal {
+    background: white;
+    border-radius: 20px;
+    /* Matching reference */
+    width: 90%;
+    max-width: 550px;
+    /* Slightly wider */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.3s ease-out;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+    /* Ensure clean font */
+}
+
+/* Header */
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #f0f0f0;
+    background: white;
+    /* Clean white header */
+}
+
+.settings-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings-close-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    /* Rounded close button */
+    border: none;
+    background: transparent;
+    color: #999;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.settings-close-btn:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* Body */
+.settings-body {
+    padding: 20px 30px;
+    /* padding-bottom: 10px; */
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    /* Vertical spacing only */
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed #e0e0e0;
+    /* Dashed separator */
+    border-radius: 0;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.settings-row:last-child {
+    border-bottom: none;
+}
+
+.settings-row:hover {
+    background: transparent;
+    border-color: #e0e0e0;
+}
+
+.settings-level-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 60px;
+    /* Fixed width for alignment */
+    margin-right: 20px;
+}
+
+.lock-icon {
+    font-size: 14px;
+    color: #fbbf24;
+    /* Yellow lock */
+}
+
+.level-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+}
+
+.settings-game-options {
+    display: flex;
+    gap: 20px;
+    /* Increased gap */
+    flex: 1;
+    justify-content: flex-start;
+    /* Align start */
+}
+
+.game-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    /* no padding */
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    position: relative;
+}
+
+.game-option:hover {
+    background: transparent;
+    opacity: 0.8;
+}
+
+.game-option input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.game-option input[type="radio"]:checked {
+    border-color: #ff8c00;
+    /* Orange border */
+}
+
+.game-option input[type="radio"]:checked::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #ff8c00;
+    /* Orange dot */
+    border-radius: 50%;
+    display: block;
+}
+
+.radio-custom {
+    display: none;
+    /* Hide old custom radio */
+}
+
+.game-option input[type="radio"]:checked~.radio-custom {
+    border-color: #f97316;
+    background: #f97316;
+}
+
+.game-option input[type="radio"]:checked~.radio-custom::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+}
+
+.option-icon {
+    font-size: 16px;
+    display: none;
+    /* Hide icon to match clean text look in some refs, or keep? Ref shows text. Let's keep icon small or remove if needed. Ref image has icons? Ok keep icons but styled nicely. */
+}
+
+.option-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.game-option input[type="radio"]:checked~.option-label {
+    color: #ff8c00;
+    /* Orange text when selected */
+    font-weight: 700;
+}
+
+/* Note */
+.settings-note {
+    margin-top: 10px;
+    padding: 10px 16px;
+    background: #fff9db;
+    /* Light yellow bg */
+    border: 1px solid #ffe066;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d97706;
+    /* Dark yellow/orange text */
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Footer */
+.settings-footer {
+    display: flex;
+    gap: 16px;
+    padding: 20px 30px;
+    border-top: none;
+    /* No border top */
+    background: white;
+    justify-content: center;
+    /* Center buttons */
+}
+
+.btn-reset {
+    flex: 1;
+    padding: 10px 20px;
+    background: white;
+    color: #666;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-reset:hover {
+    background: #f9f9f9;
+    color: #333;
+    border-color: #ccc;
+}
+
+.btn-save {
+    flex: 1;
+    padding: 10px 20px;
+    background: #10b981;
+    /* Green */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+    transition: all 0.2s;
+}
+
+.btn-save:hover {
+    background: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .settings-modal {
+        width: 95%;
+        max-width: none;
+    }
+
+    .settings-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .settings-game-options {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .game-option {
+        flex: 1;
+        justify-content: center;
+    }
+}

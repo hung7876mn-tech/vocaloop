@@ -1,0 +1,11 @@
+{
+  "installCommand": "npm --prefix FE install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "FE/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

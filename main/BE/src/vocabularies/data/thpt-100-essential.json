@@ -1,0 +1,410 @@
+[
+    {
+        "word": "accomplish",
+        "phonetic": "/əˈkɑːmplɪʃ/",
+        "partOfSpeech": "verb",
+        "meaning": "hoàn thành, đạt được",
+        "example": "She accomplished her goal of getting into university.",
+        "collocation": "accomplish a goal, accomplish a task, accomplish an objective"
+    },
+    {
+        "word": "achievement",
+        "phonetic": "/əˈtʃiːvmənt/",
+        "partOfSpeech": "noun",
+        "meaning": "thành tựu, thành tích",
+        "example": "Winning the scholarship was his greatest achievement.",
+        "collocation": "great achievement, academic achievement, remarkable achievement"
+    },
+    {
+        "word": "approach",
+        "phonetic": "/əˈproʊtʃ/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "phương pháp tiếp cận, đến gần",
+        "example": "We need a different approach to solve this problem.",
+        "collocation": "practical approach, take an approach, approach a problem"
+    },
+    {
+        "word": "benefit",
+        "phonetic": "/ˈbenɪfɪt/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "lợi ích, có lợi cho",
+        "example": "Regular exercise has many health benefits.",
+        "collocation": "health benefit, mutual benefit, benefit from"
+    },
+    {
+        "word": "challenge",
+        "phonetic": "/ˈtʃælɪndʒ/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "thách thức, thử thách",
+        "example": "Learning a new language is a big challenge.",
+        "collocation": "face a challenge, meet a challenge, big challenge"
+    },
+    {
+        "word": "concentrate",
+        "phonetic": "/ˈkɑːnsntreɪt/",
+        "partOfSpeech": "verb",
+        "meaning": "tập trung",
+        "example": "I need to concentrate on my studies for the exam.",
+        "collocation": "concentrate on, concentrate hard, ability to concentrate"
+    },
+    {
+        "word": "contribute",
+        "phonetic": "/kənˈtrɪbjuːt/",
+        "partOfSpeech": "verb",
+        "meaning": "đóng góp",
+        "example": "Everyone should contribute to keeping the classroom clean.",
+        "collocation": "contribute to, contribute significantly, contribute money"
+    },
+    {
+        "word": "develop",
+        "phonetic": "/dɪˈveləp/",
+        "partOfSpeech": "verb",
+        "meaning": "phát triển",
+        "example": "Students develop critical thinking skills through practice.",
+        "collocation": "develop skills, develop ideas, fully developed"
+    },
+    {
+        "word": "effective",
+        "phonetic": "/ɪˈfektɪv/",
+        "partOfSpeech": "adjective",
+        "meaning": "hiệu quả",
+        "example": "This is an effective method for learning vocabulary.",
+        "collocation": "highly effective, cost-effective, effective way"
+    },
+    {
+        "word": "environment",
+        "phonetic": "/ɪnˈvaɪrənmənt/",
+        "partOfSpeech": "noun",
+        "meaning": "môi trường",
+        "example": "We must protect the environment for future generations.",
+        "collocation": "natural environment, protect the environment, learning environment"
+    },
+    {
+        "word": "establish",
+        "phonetic": "/ɪˈstæblɪʃ/",
+        "partOfSpeech": "verb",
+        "meaning": "thiết lập, thành lập",
+        "example": "The school was established in 1990.",
+        "collocation": "establish a relationship, establish a company, newly established"
+    },
+    {
+        "word": "evidence",
+        "phonetic": "/ˈevɪdəns/",
+        "partOfSpeech": "noun",
+        "meaning": "bằng chứng",
+        "example": "There is strong evidence that exercise improves memory.",
+        "collocation": "clear evidence, provide evidence, scientific evidence"
+    },
+    {
+        "word": "figure out",
+        "phonetic": "/ˈfɪɡjər aʊt/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "tìm ra, hiểu ra",
+        "example": "I finally figured out how to solve the math problem.",
+        "collocation": "figure out a solution, figure out how to, can't figure out"
+    },
+    {
+        "word": "give up",
+        "phonetic": "/ɡɪv ʌp/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "từ bỏ",
+        "example": "Don't give up on your dreams!",
+        "collocation": "give up easily, never give up, give up hope"
+    },
+    {
+        "word": "impact",
+        "phonetic": "/ˈɪmpækt/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "tác động, ảnh hưởng",
+        "example": "Technology has a huge impact on education.",
+        "collocation": "significant impact, positive impact, impact on"
+    },
+    {
+        "word": "improve",
+        "phonetic": "/ɪmˈpruːv/",
+        "partOfSpeech": "verb",
+        "meaning": "cải thiện, tiến bộ",
+        "example": "Practice helps improve your English skills.",
+        "collocation": "improve significantly, improve performance, room for improvement"
+    },
+    {
+        "word": "increase",
+        "phonetic": "/ɪnˈkriːs/",
+        "partOfSpeech": "verb/noun",
+        "meaning": "tăng, gia tăng",
+        "example": "Regular reading can increase your vocabulary.",
+        "collocation": "sharp increase, increase dramatically, steady increase"
+    },
+    {
+        "word": "knowledge",
+        "phonetic": "/ˈnɑːlɪdʒ/",
+        "partOfSpeech": "noun",
+        "meaning": "kiến thức",
+        "example": "She has extensive knowledge of history.",
+        "collocation": "gain knowledge, share knowledge, general knowledge"
+    },
+    {
+        "word": "look forward to",
+        "phonetic": "/lʊk ˈfɔːrwərd tuː/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "mong chờ, trông đợi",
+        "example": "I look forward to seeing you at the conference.",
+        "collocation": "look forward to hearing, greatly look forward to, look forward to working"
+    },
+    {
+        "word": "maintain",
+        "phonetic": "/meɪnˈteɪn/",
+        "partOfSpeech": "verb",
+        "meaning": "duy trì, bảo trì",
+        "example": "It's important to maintain a healthy lifestyle.",
+        "collocation": "maintain contact, maintain standards, maintain balance"
+    },
+    {
+        "word": "opportunity",
+        "phonetic": "/ˌɑːpərˈtuːnəti/",
+        "partOfSpeech": "noun",
+        "meaning": "cơ hội",
+        "example": "This scholarship is a great opportunity for students.",
+        "collocation": "golden opportunity, miss an opportunity, take advantage of an opportunity"
+    },
+    {
+        "word": "participate",
+        "phonetic": "/pɑːrˈtɪsɪpeɪt/",
+        "partOfSpeech": "verb",
+        "meaning": "tham gia",
+        "example": "All students are encouraged to participate in school activities.",
+        "collocation": "actively participate, participate in, encourage to participate"
+    },
+    {
+        "word": "pick up",
+        "phonetic": "/pɪk ʌp/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "học được, nhặt lên",
+        "example": "She picked up French quickly while living in Paris.",
+        "collocation": "pick up a language, pick up skills, pick up the phone"
+    },
+    {
+        "word": "potential",
+        "phonetic": "/pəˈtenʃl/",
+        "partOfSpeech": "noun/adjective",
+        "meaning": "tiềm năng",
+        "example": "Every student has the potential to succeed.",
+        "collocation": "full potential, enormous potential, potential problem"
+    },
+    {
+        "word": "prevent",
+        "phonetic": "/prɪˈvent/",
+        "partOfSpeech": "verb",
+        "meaning": "ngăn chặn, phòng tránh",
+        "example": "Wearing masks helps prevent the spread of disease.",
+        "collocation": "prevent from, prevent disease, prevent accidents"
+    },
+    {
+        "word": "progress",
+        "phonetic": "/ˈprɑːɡres/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "tiến bộ, tiến triển",
+        "example": "She's making good progress in her studies.",
+        "collocation": "make progress, significant progress, monitor progress"
+    },
+    {
+        "word": "provide",
+        "phonetic": "/prəˈvaɪd/",
+        "partOfSpeech": "verb",
+        "meaning": "cung cấp",
+        "example": "The library provides books and resources for students.",
+        "collocation": "provide information, provide support, provide services"
+    },
+    {
+        "word": "put off",
+        "phonetic": "/pʊt ɔːf/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "hoãn lại",
+        "example": "Don't put off studying until the last minute.",
+        "collocation": "put off a meeting, keep putting off, put off doing"
+    },
+    {
+        "word": "recognize",
+        "phonetic": "/ˈrekəɡnaɪz/",
+        "partOfSpeech": "verb",
+        "meaning": "nhận ra, công nhận",
+        "example": "I didn't recognize him with his new haircut.",
+        "collocation": "recognize the importance, easily recognize, recognize a pattern"
+    },
+    {
+        "word": "reduce",
+        "phonetic": "/rɪˈduːs/",
+        "partOfSpeech": "verb",
+        "meaning": "giảm, làm giảm",
+        "example": "We need to reduce pollution in our cities.",
+        "collocation": "significantly reduce, reduce costs, reduce stress"
+    },
+    {
+        "word": "rely on",
+        "phonetic": "/rɪˈlaɪ ɑːn/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "dựa vào, tin cậy",
+        "example": "Students rely on textbooks for information.",
+        "collocation": "heavily rely on, rely on others, can rely on"
+    },
+    {
+        "word": "require",
+        "phonetic": "/rɪˈkwaɪər/",
+        "partOfSpeech": "verb",
+        "meaning": "yêu cầu, đòi hỏi",
+        "example": "This job requires excellent communication skills.",
+        "collocation": "require attention, require effort, legally require"
+    },
+    {
+        "word": "respect",
+        "phonetic": "/rɪˈspekt/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "tôn trọng, sự tôn trọng",
+        "example": "Teachers deserve our respect and appreciation.",
+        "collocation": "mutual respect, show respect, respect for"
+    },
+    {
+        "word": "responsible",
+        "phonetic": "/rɪˈspɑːnsəbl/",
+        "partOfSpeech": "adjective",
+        "meaning": "có trách nhiệm",
+        "example": "Parents are responsible for their children's education.",
+        "collocation": "responsible for, feel responsible, socially responsible"
+    },
+    {
+        "word": "result",
+        "phonetic": "/rɪˈzʌlt/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "kết quả",
+        "example": "Hard work usually results in success.",
+        "collocation": "as a result, exam results, result in"
+    },
+    {
+        "word": "run out of",
+        "phonetic": "/rʌn aʊt əv/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "hết, cạn kiệt",
+        "example": "We've run out of time for questions.",
+        "collocation": "run out of money, run out of ideas, run out of patience"
+    },
+    {
+        "word": "significant",
+        "phonetic": "/sɪɡˈnɪfɪkənt/",
+        "partOfSpeech": "adjective",
+        "meaning": "đáng kể, quan trọng",
+        "example": "There has been a significant improvement in his grades.",
+        "collocation": "significant change, highly significant, statistically significant"
+    },
+    {
+        "word": "society",
+        "phonetic": "/səˈsaɪəti/",
+        "partOfSpeech": "noun",
+        "meaning": "xã hội",
+        "example": "Education plays a vital role in modern society.",
+        "collocation": "modern society, benefit society, society as a whole"
+    },
+    {
+        "word": "solve",
+        "phonetic": "/sɑːlv/",
+        "partOfSpeech": "verb",
+        "meaning": "giải quyết",
+        "example": "Working together helps solve difficult problems.",
+        "collocation": "solve a problem, solve an equation, help solve"
+    },
+    {
+        "word": "specific",
+        "phonetic": "/spəˈsɪfɪk/",
+        "partOfSpeech": "adjective",
+        "meaning": "cụ thể, riêng biệt",
+        "example": "Can you give me a specific example?",
+        "collocation": "specific information, specific purpose, be more specific"
+    },
+    {
+        "word": "structure",
+        "phonetic": "/ˈstrʌktʃər/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "cấu trúc, kết cấu",
+        "example": "Understanding sentence structure is important for writing.",
+        "collocation": "social structure, basic structure, well-structured"
+    },
+    {
+        "word": "succeed",
+        "phonetic": "/səkˈsiːd/",
+        "partOfSpeech": "verb",
+        "meaning": "thành công",
+        "example": "With hard work, you will succeed in your goals.",
+        "collocation": "succeed in, likely to succeed, succeed at"
+    },
+    {
+        "word": "suggest",
+        "phonetic": "/səɡˈdʒest/",
+        "partOfSpeech": "verb",
+        "meaning": "đề xuất, gợi ý",
+        "example": "I suggest we start the meeting now.",
+        "collocation": "suggest that, strongly suggest, suggest an idea"
+    },
+    {
+        "word": "support",
+        "phonetic": "/səˈpɔːrt/",
+        "partOfSpeech": "noun/verb",
+        "meaning": "hỗ trợ, ủng hộ",
+        "example": "Parents should support their children's education.",
+        "collocation": "strong support, provide support, support a family"
+    },
+    {
+        "word": "take part in",
+        "phonetic": "/teɪk pɑːrt ɪn/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "tham gia vào",
+        "example": "Many students take part in extracurricular activities.",
+        "collocation": "actively take part in, take part in a competition, take part in discussions"
+    },
+    {
+        "word": "technology",
+        "phonetic": "/tekˈnɑːlədʒi/",
+        "partOfSpeech": "noun",
+        "meaning": "công nghệ",
+        "example": "Technology has changed the way we learn.",
+        "collocation": "modern technology, advanced technology, information technology"
+    },
+    {
+        "word": "tend",
+        "phonetic": "/tend/",
+        "partOfSpeech": "verb",
+        "meaning": "có xu hướng",
+        "example": "Students tend to study better in quiet environments.",
+        "collocation": "tend to be, tend to do, tend towards"
+    },
+    {
+        "word": "theory",
+        "phonetic": "/ˈθɪəri/",
+        "partOfSpeech": "noun",
+        "meaning": "lý thuyết",
+        "example": "In theory, this method should work perfectly.",
+        "collocation": "in theory, develop a theory, scientific theory"
+    },
+    {
+        "word": "turn down",
+        "phonetic": "/tɜːrn daʊn/",
+        "partOfSpeech": "phrasal verb",
+        "meaning": "từ chối",
+        "example": "She turned down the job offer to continue her studies.",
+        "collocation": "turn down an offer, turn down a request, unable to turn down"
+    },
+    {
+        "word": "underst and",
+        "phonetic": "/ˌʌndərˈstænd/",
+        "partOfSpeech": "verb",
+        "meaning": "hiểu",
+        "example": "It's important to understand the instructions before starting.",
+        "collocation": "fully understand, difficult to understand, help understand"
+    },
+    {
+        "word": "vary",
+        "phonetic": "/ˈveri/",
+        "partOfSpeech": "verb",
+        "meaning": "thay đổi, khác nhau",
+        "example": "Teaching methods vary from teacher to teacher.",
+        "collocation": "vary widely, vary considerably, vary depending on"
+    }
+]

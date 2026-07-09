@@ -1,0 +1,254 @@
+/* =====================================
+   PONYO LEARNING COMPANION ANIMATIONS
+   ===================================== */
+
+/* Container for Ponyo avatar */
+.ponyo-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.ponyo-avatar:hover {
+    transform: scale(1.08);
+}
+
+.ponyo-avatar img {
+    border-radius: 50%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+/* Tooltip */
+.ponyo-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    background: #1f2937;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    pointer-events: none;
+    z-index: 100;
+}
+
+.ponyo-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1f2937;
+}
+
+.ponyo-avatar:hover .ponyo-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* === ANIMATIONS === */
+
+/* Bounce - for happy / battle */
+.ponyo-bounce {
+    animation: ponyo-bounce 0.5s ease;
+}
+
+@keyframes ponyo-bounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-10px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    70% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Fade In - for idle / wrong */
+.ponyo-fade-in {
+    animation: ponyo-fade-in 0.6s ease-out;
+}
+
+@keyframes ponyo-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Glow - for streak */
+.ponyo-glow {
+    animation: ponyo-glow 2s infinite ease-in-out;
+}
+
+@keyframes ponyo-glow {
+    0% {
+        filter: drop-shadow(0 0 3px rgba(255, 150, 0, 0.3));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 12px rgba(255, 150, 0, 0.6));
+    }
+
+    100% {
+        filter: drop-shadow(0 0 3px rgba(255, 150, 0, 0.3));
+    }
+}
+
+/* Mood ring colors around avatar — all circular */
+.ponyo-ring-calm,
+.ponyo-ring-idle,
+.ponyo-ring-happy,
+.ponyo-ring-streak,
+.ponyo-ring-battle,
+.ponyo-ring-wrong {
+    border-radius: 50% !important;
+    overflow: hidden !important;
+}
+
+.ponyo-ring-calm {
+    border: 3px solid #e5e7eb;
+}
+
+.ponyo-ring-idle {
+    border: 3px solid #fbbf24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.25);
+}
+
+.ponyo-ring-happy {
+    border: 3px solid #58cc02;
+    box-shadow: 0 0 8px rgba(88, 204, 2, 0.25);
+}
+
+.ponyo-ring-streak {
+    border: 3px solid #ff9600;
+    box-shadow: 0 0 10px rgba(255, 150, 0, 0.3);
+}
+
+.ponyo-ring-battle {
+    border: 3px solid #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.ponyo-ring-wrong {
+    border: 3px solid #f87171;
+    box-shadow: 0 0 8px rgba(248, 113, 113, 0.2);
+}
+
+/* Dashboard Ponyo - larger, in the welcome area */
+.ponyo-dashboard {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ponyo-dashboard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.ponyo-dashboard:hover {
+    transform: scale(1.1);
+}
+
+/* Game Result Ponyo */
+.ponyo-game-result {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.ponyo-game-result img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Ponyo suggestion card (for wrong mood) */
+.ponyo-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff7ed;
+    border: 2px solid #fed7aa;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ponyo-suggestion:hover {
+    background: #ffedd5;
+    border-color: #fdba74;
+    transform: translateY(-1px);
+}
+
+.ponyo-suggestion img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ponyo-suggestion-text {
+    flex: 1;
+}
+
+.ponyo-suggestion-text strong {
+    display: block;
+    font-size: 13px;
+    color: #92400e;
+    margin-bottom: 2px;
+}
+
+.ponyo-suggestion-text span {
+    font-size: 12px;
+    color: #b45309;
+}
+
+/* Leaderboard Ponyo badge */
+.ponyo-leaderboard-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-left: 6px;
+    vertical-align: middle;
+    object-fit: cover;
+}

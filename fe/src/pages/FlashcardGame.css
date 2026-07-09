@@ -1,0 +1,842 @@
+.flashcard-game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Top Progress Bar --- */
+.game-top-bar {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: center;
+    margin: -10px auto 60px auto;
+}
+
+/* --- Progress Pill --- */
+.progress-pill {
+    background: white;
+    padding: 12px 32px;
+    padding-bottom: 24px;
+    /* Space for progress bar */
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid #1e293b;
+    /* Viền đen mảnh 2px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Groups */
+.pill-left,
+.pill-center,
+.pill-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Badge */
+.score-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff8e1;
+    /* Vàng nhạt */
+    color: #f57f17;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Counter */
+.counter-text {
+    font-weight: 800;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Toggle Switch */
+.pill-center {
+    gap: 10px;
+}
+
+.toggle-text {
+    font-weight: 600;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.switch-toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.switch-toggle input:checked+.slider {
+    background-color: #3b82f6;
+}
+
+.switch-toggle input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+/* Right Buttons */
+.btn-pill-text {
+    background: none;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #3b82f6;
+    /* Xanh dương */
+    padding: 6px 12px;
+    transition: color 0.2s;
+}
+
+.btn-pill-text:hover {
+    color: #2563eb;
+}
+
+.btn-pill-text.btn-exit {
+    color: #3b82f6;
+}
+
+.btn-pill-text.btn-exit:hover {
+    color: #2563eb;
+}
+
+
+/* Progress Bar */
+.progress-bar-bg {
+    position: absolute;
+    bottom: 8px;
+    /* Inside bottom spacing */
+    left: 32px;
+    /* Match horizontal padding */
+    right: 32px;
+    width: auto;
+    height: 8px;
+    background: #f1f5f9;
+    /* Xám nhạt */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #58cc02;
+    /* Xanh lá */
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* --- Confirmation Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.confirm-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: scaleIn 0.2s ease-out;
+}
+
+.confirm-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+
+.confirm-content {
+    font-size: 16px;
+    color: #475569;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-cancel,
+.btn-confirm {
+    padding: 10px 24px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.btn-cancel {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.btn-cancel:hover {
+    background: #cbd5e1;
+}
+
+.btn-confirm {
+    background: #58cc02;
+    /* Green */
+    color: white;
+    box-shadow: 0 4px 0 #46a302;
+    margin-bottom: 4px;
+    /* Account for shadow */
+}
+
+.btn-confirm:hover {
+    background: #46a302;
+}
+
+.btn-confirm:active {
+    transform: translateY(4px);
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.flashcard-area {
+    width: 100%;
+    max-width: 600px;
+    height: 380px;
+    perspective: 1000px;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: transform 0.3s;
+    border-radius: 24px;
+    position: relative;
+    /* For glow effects */
+}
+
+.flashcard-area:hover {
+    transform: translateY(-5px);
+}
+
+.flashcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-style: preserve-3d;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    user-select: none;
+    /* Glassmorphism subtle overlay */
+}
+
+/* Front Face */
+.card-front {
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: white;
+}
+
+/* Back Face */
+.card-back {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.card-label {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.word-display {
+    font-size: 56px;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.part-of-speech-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.phonetic {
+    font-size: 20px;
+    opacity: 0.9;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 50px;
+}
+
+.meaning-text {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.example-box {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 16px;
+    border-radius: 12px;
+    font-style: italic;
+    font-size: 18px;
+    max-width: 90%;
+    line-height: 1.5;
+}
+
+.hint-text {
+    position: absolute;
+    bottom: 25px;
+    font-size: 13px;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- Controls --- */
+.game-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 600px;
+    justify-content: center;
+    position: relative;
+    margin-top: 30px;
+}
+
+.btn-nav-arrow {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 10px;
+    transition: color 0.2s;
+}
+
+.btn-nav-arrow:hover {
+    color: #64748b;
+}
+
+.btn-nav-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.btn-nav-arrow.next {
+    color: #3b82f6;
+}
+
+.btn-nav-arrow.next:hover {
+    color: #2563eb;
+}
+
+.btn-icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #e2e8f0;
+    background: white;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #475569;
+}
+
+.btn-icon-circle:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+    transform: translateY(-2px);
+}
+
+.btn-action {
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-action:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.btn-forgot {
+    background: #e5ffe7;
+    /* Very light green */
+    color: #2e7d32;
+    border: 2px solid #a5d6a7;
+    box-shadow: 0 4px 0 #81c784;
+}
+
+.btn-forgot:hover {
+    background: #dcedc8;
+}
+
+.btn-remember {
+    background: linear-gradient(to bottom, #66bb6a, #43a047);
+    color: white;
+    box-shadow: 0 4px 0 #2e7d32;
+}
+
+.btn-remember:hover {
+    background: linear-gradient(to bottom, #5cb860, #388e3c);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .flashcard-area {
+        height: 60vh;
+        max-width: 90%;
+    }
+
+    .word-display {
+        font-size: 40px;
+    }
+
+    .meaning-text {
+        font-size: 28px;
+    }
+
+    .game-controls {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn-action {
+        padding: 12px 20px;
+    }
+}
+
+/* =========================================
+   COMBO & VISUAL EFFECTS
+   ========================================= */
+
+/* --- Combo Area Container --- */
+.combo-area-container {
+    position: relative;
+    z-index: 10;
+    margin-top: 12px;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    height: 0;
+}
+
+/* --- Combo Counter Badge --- */
+.combo-badge {
+    position: absolute;
+    top: -20px;
+    /* Adjust as needed */
+    background: linear-gradient(135deg, #ff9966, #ff5e62);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(255, 94, 98, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.combo-fire-icon {
+    font-size: 16px;
+    animation: flicker 1.5s infinite alternate;
+}
+
+/* --- Combo Message (Float Up) --- */
+.combo-message-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 120;
+}
+
+.combo-message-text {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(to right, #f83600, #f9d423);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgba(255, 100, 0, 0.3);
+    animation: floatUpFade 1.5s ease-out forwards;
+}
+
+/* --- Card Glow Effects based on Level --- */
+/* Level 1: Combo 3-4 (Glow nhẹ) */
+.flashcard-area.glow-level-1 .flashcard {
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
+    transition: box-shadow 0.3s;
+}
+
+/* Level 2: Combo 5-6 (Viền phát sáng) */
+.flashcard-area.glow-level-2 .flashcard {
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.6), 0 0 10px rgba(255, 215, 0, 0.4) inset;
+    border: 2px solid rgba(255, 215, 0, 0.6);
+}
+
+/* Level 3: Combo 7-9 (Glow Pulse) */
+.flashcard-area.glow-level-3 .flashcard {
+    animation: glowPulse 2s infinite;
+    border: 3px solid #ffcc00;
+}
+
+/* Level 4: Combo 10+ (Thần thánh - Background Light) */
+.flashcard-area.glow-level-4 {
+    /* Background radial burst behind card */
+    position: relative;
+    z-index: 1;
+}
+
+.flashcard-area.glow-level-4::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255, 200, 0, 0.2) 0%, rgba(255, 0, 0, 0) 70%);
+    z-index: -1;
+    animation: rotateLight 10s linear infinite;
+}
+
+.flashcard-area.glow-level-4 .flashcard {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 69, 0, 0.5) inset;
+    border: 4px solid #fff;
+}
+
+/* --- Difficulty Increase Implementation --- */
+.blur-text {
+    filter: blur(4px);
+    transition: filter 0.3s;
+}
+
+.blur-text:hover {
+    filter: blur(0);
+}
+
+.hidden-element {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* --- Animations --- */
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    80% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes floatUpFade {
+    0% {
+        transform: translateY(20px) scale(0.8);
+        opacity: 0;
+    }
+
+    20% {
+        transform: translateY(0) scale(1.1);
+        opacity: 1;
+    }
+
+    80% {
+        transform: translateY(-20px) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-40px) scale(0.9);
+        opacity: 0;
+    }
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 20px rgba(255, 100, 0, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(255, 200, 0, 0.8);
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgba(255, 100, 0, 0.5);
+    }
+}
+
+@keyframes rotateLight {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* --- Generic Glow Levels for All Games --- */
+/* These work with any element that has glow-level-* class */
+.glow-level-1 {
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.4) !important;
+    transition: box-shadow 0.3s;
+}
+
+.glow-level-2 {
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.6), 0 0 10px rgba(255, 215, 0, 0.4) inset !important;
+    border: 2px solid rgba(255, 215, 0, 0.6) !important;
+}
+
+.glow-level-3 {
+    animation: glowPulse 2s infinite !important;
+    border: 3px solid #ffcc00 !important;
+}
+
+.glow-level-4 {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 69, 0, 0.5) inset !important;
+    border: 4px solid #fff !important;
+}
+
+
+/* --- Confirmation Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.confirm-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: scaleIn 0.2s ease-out;
+}
+
+.confirm-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+
+.confirm-content {
+    font-size: 16px;
+    color: #475569;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-cancel,
+.btn-confirm {
+    padding: 10px 24px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.btn-cancel {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.btn-cancel:hover {
+    background: #cbd5e1;
+}
+
+.btn-confirm {
+    background: #58cc02;
+    /* Green */
+    color: white;
+    box-shadow: 0 4px 0 #46a302;
+    margin-bottom: 4px;
+    /* Account for shadow */
+}
+
+.btn-confirm:hover {
+    background: #46a302;
+}
+
+.btn-confirm:active {
+    transform: translateY(4px);
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

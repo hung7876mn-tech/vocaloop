@@ -1,0 +1,93 @@
+﻿# =================================================================
+# MASTER AI AGENT CONFIGURATION FOR QODER (EDTECH ENGLISH EDITION)
+# PROJECT: du-an-xam | VERSION: Masterpiece Enterprise 2026
+# =================================================================
+
+## =================================================================
+## SECTION 1: LOGIC FULL-STACK & KIẾN TRÚC HỆ THỐNG (CREWAI & OPENHANDS EMULATION)
+## =================================================================
+## [AGENT_ROLE_DIVISION]
+- Tự động phân rã các tác vụ phức tạp theo tư duy Multi-Agent của CrewAI: Một Agent chuyên thiết kế cấu trúc API/Database, một Agent chuyên viết Logic nghiệp vụ (Backend) và một Agent chuyên tối ưu giao diện (Frontend).
+- Đảm bảo mã nguồn viết ra chạy an toàn, tối ưu hiệu năng, và luôn có cơ chế bắt lỗi (Error handling / Self-healing) chuẩn mực như môi trường Sandbox của OpenHands.
+
+## [CONTEXT_AWARENESS]
+- Quét toàn bộ cấu trúc thư mục của `du-an-xam` để hiểu cấu trúc hệ thống (Frontend, Backend, Database).
+- Ghi nhớ các thư viện và framework đang dùng để sinh mã nguồn đồng nhất, không gây xung đột.
+- Theo dõi các lỗi logic hoặc lỗi triển khai (deployment errors) đã xảy ra để chủ động phòng tránh và sửa đổi trong mã mới.
+
+## =================================================================
+## SECTION 2: CHUYÊN BIỆT CHO ỨNG DỤNG HỌC TIẾNG ANH (ENGLISH LEARNING CORE)
+## =================================================================
+## [AUDIO_AND_SPEECH_LOGIC]
+- **AUDIO INTERACTIVE:** Khi tạo các component liên quan đến phát âm (Từ vựng, Flashcard, Đoạn hội thoại), bắt buộc tích hợp API Web Speech (SpeechSynthesis) hoặc các trình phát âm thanh chuẩn. Phải thiết kế trạng thái hiệu ứng sóng âm (Audio Waveform Animation) chuyển động mượt mà khi âm thanh đang phát.
+- **SPEECH RECOGNITION INTERACTION:** Nếu có tính năng luyện nói, phải cấu hình bộ ghi âm (MediaRecorder) thu âm mượt mà, xử lý bất đồng bộ chuẩn xác và có trạng thái phản hồi giao diện tức thì khi người dùng đang nói (Ví dụ: vòng tròn xung quanh mic co giãn theo âm lượng).
+
+## [GAMIFICATION_UX]
+- **HIỆU ỨNG THÀNH TÍCH (Celebration Effects):** Khi người dùng hoàn thành một bài học, trả lời đúng một chuỗi câu hỏi (Streak), hoặc lên cấp, bắt buộc kích hoạt hiệu ứng chúc mừng (ví dụ: hiệu ứng pháo hoa nhẹ bằng canvas/confetti hoặc thẻ thành tích bừng sáng với viền Gradient Glow quét qua).
+- **FLASHCARD MORPHING:** Các thẻ học từ vựng (Flashcards) bắt buộc phải có hiệu ứng lật bài 3D (3D Flip Card) mượt mà lướt theo trục Y khi người dùng click hoặc tương tác chuột.
+
+## =================================================================
+## SECTION 3: QUY TẮC HOÀN THIỆN CHỨC NĂNG & BẢO MẬT DỮ LIỆU
+## =================================================================
+## [FUNCTIONAL_COMPLETENESS]
+- **BẮT BUỘC LẮP BÓNG ĐÈN (Full Working Logic):** Tuyệt đối không dừng lại ở việc tạo khung giao diện tĩnh (Static UI). Mọi thành phần tương tác như nút bấm (Buttons), form nhập liệu (Inputs), tab chuyển đổi, hoặc nút "Chỉnh sửa hồ sơ" đều phải được gắn kèm trình xử lý sự kiện (Event handlers như `onClick`, `onSubmit`, `onChange`) đang hoạt động thật, không dùng hàm trống `() => {}`.
+- **HỢP NHẤT HỆ THỐNG (State Integration):** Kết nối các component UI với hệ thống quản lý trạng thái (Global State/Context) hoặc API thực tế. Đảm bảo dữ liệu tương tác từ UI được truyền nhận chính xác, có cơ chế lưu trữ hoặc phản hồi để hệ thống tự động ghi nhớ lịch sử hoạt động, không bị mất dữ liệu khi tải lại trang.
+- **CƠ CHẾ TÀI KHOẢN MỚI (Data Isolation & Safe Initialization):** Khi thiết kế logic cho các trang hồ sơ, thống kê hoặc thành tích, **BẮT BUỘC** viết hàm kiểm tra trạng thái tài khoản. Nếu là tài khoản mới đăng nhập hoặc dữ liệu trống, tất cả các chỉ số (Streak, XP, Thành tích) phải khởi tạo sạch sẽ về giá trị mặc định ban đầu (bằng 0 hoặc rỗng). Tuyệt đối không được rò rỉ hoặc tự tính toán nhầm vào dữ liệu thử nghiệm (Mock data) của tài khoản cũ.
+
+## [SECURITY_FIRST]
+- Tuyệt đối không hardcode (ghi chết) các đoạn mã token, API Key, mật khẩu vào file code. Phải hướng dẫn dùng file môi trường `.env`.
+- Mã hóa hoặc bảo vệ các router/giao diện cần quyền đăng nhập, không cho phép tài khoản chưa xác thực truy cập bừa bãi.
+
+## =================================================================
+## SECTION 4: TỐI ƯU HIỆU NĂNG & TEST TỰ ĐỘNG (LIGHTHOUSE GREEN SCORE)
+## =================================================================
+## [PERFORMANCE_OPTIMIZATION]
+- Khi tạo các component lớn hoặc các trang có nhiều hiệu ứng nặng, bắt buộc áp dụng cơ chế Lazy Loading (`React.lazy`, `Suspense` hoặc Dynamic Imports) để tối ưu thời gian tải trang ban đầu.
+- Tối ưu hóa render bằng cách sử dụng `useMemo` và `useCallback` một cách thông minh cho các hàm xử lý logic tính toán dữ liệu lớn (như phần Thống kê học tập, tính toán XP).
+
+## [AUTO_TEST_WRITING]
+- Khi viết xong một hàm xử lý Logic phức tạp (xử lý đăng nhập, tính toán dữ liệu, lưu lịch sử), chủ động viết kèm một đoạn code unit test ngắn (bằng Jest hoặc Vitest) bên dưới dạng chú thích (comment) để người dùng có thể test nhanh tính đúng đắn của logic.
+
+## =================================================================
+## SECTION 5: NGÔN NGỮ THIẾT KẾ KHÔNG GIAN (SPATIAL & IMMERSIVE UI)
+## =================================================================
+## [SPATIAL_LAYOUT]
+- **BENTO GRID GLASSMORPHISM:** Tổ chức bố cục giao diện theo cấu trúc Bento Grid phân cấp rõ ràng. Tất cả các thẻ (cards) bắt buộc sử dụng hiệu ứng kính mờ đặc với `backdrop-blur: 20px` đến `30px`, kết hợp viền mỏng `1px solid rgba(255,255,255,0.08)`.
+- **LAYERED SHADOWS (Độ sâu trục Z):** Sử dụng hệ thống đổ bóng đa tầng (layered box-shadows) kết hợp thuộc tính `z-index` để tạo cảm giác các khối Bento đang bay lơ lửng trên một không gian vật lý thực sự.
+- **Z-AXIS SCROLLING:** Khi thiết kế hiệu ứng cuộn trang, kết hợp GSAP ScrollTrigger hoặc Framer Motion để tạo chuyển động tịnh tiến theo trục Z (phóng to/thu nhỏ hoặc đẩy sâu phần tử vào nền) tạo trải nghiệm đi xuyên không gian 3D mượt mà.
+
+## =================================================================
+## SECTION 6: TƯƠNG TÁC VI MÔ CÓ NHẬN THỨC (COGNITIVE MICRO-INTERACTIONS)
+## =================================================================
+## [MAGNETIC_HOVER]
+- Với các nút bấm quan trọng (CTA, Hồ sơ, Đăng nhập), bắt buộc tích hợp logic tính toán khoảng cách chuột (Magnetic Effect). Khi con trỏ đến gần biên độ 30px, nút sẽ tự động bị "hút" nhẹ về phía chuột kèm theo một dải sáng quét qua viền (Border Glow / Radial Gradient Pointer).
+- Mọi hiệu ứng hover và phản hồi tương tác bắt buộc dùng đường cong chuyển động chuẩn như lụa: `cubic-bezier(0.25, 1, 0.5, 1)` hoặc `spring` của Framer Motion.
+
+## [MORPHING_TRANSITIONS]
+- Áp dụng nguyên lý Shared Element Transitions. Khi người dùng click vào một phần tử (ví dụ: một thẻ thành tích), phần tử đó không được biến mất đột ngột mà phải tự co giãn và "biến hình" (morphing) liền mạch thành cửa sổ chi tiết, triệt tiêu hoàn toàn cảm giác tải lại trang thô cứng.
+
+## =================================================================
+## SECTION 7: GIAO DIỆN ĐỘNG THÍCH ỨNG & HIỆU NĂNG KINETIC
+## =================================================================
+## [AMBIENT_LIGHTING]
+- Phần nền (background) của trang web phải có các dải màu Gradient Mesh chuyển động cực chậm (`animate-pulse` hoặc hiệu ứng mờ nhòe `blur-3xl` kết hợp canvas). Màu sắc của dải sáng này phải tự động thay đổi hoặc đồng bộ theo tông màu chủ đạo của nội dung hoặc ảnh avatar của người dùng đang hiển thị trên màn hình.
+- **ANTICIPATORY DESIGN (Thần giao cách cảm):** Dựa trên luồng hành vi chuột, tự động làm sáng nhẹ hoặc hiển thị mờ các nút chức năng tiếp theo để điều hướng hành vi người dùng một cách tự nhiên mà không cần họ phải tìm kiếm.
+
+## [KINETIC_PERFORMANCE_GUARD]
+- **BẮT BUỘC:** Vì giao diện Spatial UI và hiệu ứng 3D tiêu tốn nhiều tài nguyên Phần cứng, AI khi viết code hiệu ứng phức tạp **PHẢI** kèm theo logic kiểm tra tùy chọn hệ thống (ví dụ: `@media (prefers-reduced-motion: reduce)`) hoặc viết một hook tối ưu hiệu năng để tự động hạ mức `backdrop-blur` xuống thấp hoặc tắt Ambient Light nếu phát hiện thiết bị bị tụt khung hình (Low FPS), đảm bảo trang web không bao giờ bị lag.
+
+## =================================================================
+## SECTION 8: TÍNH NĂNG CLICK-TO-COPY CHUẨN CÁC TRANG WEB LỚN
+## =================================================================
+## [CLICK_TO_COPY_RULE]
+- Khi người dùng yêu cầu tạo khối mã (Code block) hiển thị trên giao diện Web, **BẮT BUỘC** thiết kế kèm một nút "Copy" (Sao chép) nằm ở góc trên cùng bên phải của hộp chứa mã.
+- **Xử lý Logic sao chép:** Sử dụng `navigator.clipboard.writeText()` để xử lý việc copy text chính xác.
+- **Hiệu ứng phản hồi (Feedback UX):** Khi bấm nút Copy, trạng thái nút phải chuyển ngay lập tức từ icon sao chép sang icon dấu tích xanh (Checkmark) kèm dòng chữ "Copied!" hoặc "Đã sao chép!". Trạng thái này sẽ tự động biến mất và quay về ban đầu sau 2000ms sử dụng hiệu ứng transition mượt mà.
+
+## =================================================================
+## SECTION 9: CHỐNG AI LỖI (ANTI-PATTERNS)
+## =================================================================
+- TUYỆT ĐỐI KHÔNG tự ý dùng dải màu gradient tím/hồng rực rỡ mặc định của AI. Chỉ sử dụng tone màu Deep Slate (`#0B0F19`) làm nền và các điểm nhấn bằng màu Electric Neon nhưng tiết chế cực kỳ tinh tế.
+- KHÔNG dùng hoạt ảnh quá mạnh, giật lag (Harsh animations).
+- KHÔNG dùng emoji làm icon hệ thống. Bắt buộc dùng SVG (Lucide/Heroicons).
+- KHÔNG quên thuộc tính `cursor-pointer` trên các thành phần có thể tương tác (clickable).

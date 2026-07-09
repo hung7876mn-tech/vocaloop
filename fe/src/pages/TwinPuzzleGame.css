@@ -1,0 +1,634 @@
+.tpg-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  padding: 1rem;
+}
+
+/* Header */
+.tpg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tpg-header-left,
+.tpg-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tpg-header-center h2 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tpg-room-code {
+  background: #f1f5f9;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.tpg-timer {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #06b6d4;
+}
+
+.tpg-abandon-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tpg-abandon-btn:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* Game Area */
+.tpg-game-area {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Main Game */
+.tpg-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Progress Section */
+.tpg-progress-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tpg-progress-item {
+  display: grid;
+  grid-template-columns: 120px 1fr 60px;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tpg-progress-item:last-child {
+  margin-bottom: 0;
+}
+
+.tpg-progress-label {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.tpg-progress-bar {
+  height: 24px;
+  background: #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tpg-progress-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.tpg-progress-fill-you {
+  background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.tpg-progress-fill-opponent {
+  background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%);
+}
+
+.tpg-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.tpg-progress-value {
+  font-weight: 800;
+  color: #1e293b;
+  text-align: right;
+}
+
+/* Question Card */
+.tpg-question-card {
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tpg-question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.tpg-question-number {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #06b6d4;
+}
+
+.tpg-question-type {
+  background: #f1f5f9;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.tpg-question-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  flex: 1;
+}
+
+.tpg-answer-section {
+  display: flex;
+  gap: 1rem;
+}
+
+.tpg-answer-input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.tpg-answer-input:focus {
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
+}
+
+.tpg-submit-btn {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tpg-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+}
+
+.tpg-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Result Feedback */
+.tpg-result {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.tpg-result-correct {
+  background: #d1fae5;
+  color: #065f46;
+  border: 2px solid #10b981;
+}
+
+.tpg-result-wrong {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #ef4444;
+}
+
+/* Chat Sidebar */
+.tpg-chat-sidebar {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 140px);
+  position: sticky;
+  top: 1rem;
+}
+
+.tpg-chat-header {
+  padding: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.tpg-chat-header h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.tpg-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tpg-chat-msg {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  word-wrap: break-word;
+}
+
+.tpg-chat-msg-you {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.tpg-chat-msg-opponent {
+  align-self: flex-start;
+  background: #f1f5f9;
+  color: #1e293b;
+  border-bottom-left-radius: 4px;
+}
+
+.tpg-chat-msg-text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.tpg-chat-input {
+  padding: 1rem;
+  border-top: 2px solid #e2e8f0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tpg-chat-input-field {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.tpg-chat-input-field:focus {
+  outline: none;
+  border-color: #06b6d4;
+}
+
+.tpg-chat-send-btn {
+  background: #06b6d4;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tpg-chat-send-btn:hover {
+  background: #0891b2;
+  transform: translateY(-2px);
+}
+
+/* Countdown */
+.tpg-countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+}
+
+.tpg-countdown-number {
+  font-size: 12rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Loading */
+.tpg-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+
+.tpg-spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #e2e8f0;
+  border-top-color: #06b6d4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+.tpg-loading p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .tpg-game-area {
+    grid-template-columns: 1fr;
+  }
+
+  .tpg-chat-sidebar {
+    height: 400px;
+    position: static;
+  }
+
+  .tpg-question-card {
+    padding: 2rem;
+  }
+
+  .tpg-question-text {
+    font-size: 1.2rem;
+  }
+}
+
+/* Puzzle Merge Section */
+.tpg-puzzle-section {
+  max-width: 1400px;
+  margin: 0 auto 1rem;
+}
+
+.tpg-puzzle-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tpg-puzzle-piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 2.5rem;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  min-width: 140px;
+}
+
+.tpg-puzzle-left {
+  border: 2px dashed #06b6d4;
+  background: #f0f9ff;
+}
+
+.tpg-puzzle-right {
+  border: 2px dashed #8b5cf6;
+  background: #f5f3ff;
+}
+
+.tpg-puzzle-unlocked {
+  border-style: solid;
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.tpg-puzzle-locked {
+  opacity: 0.5;
+  filter: grayscale(0.8);
+}
+
+.tpg-puzzle-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tpg-puzzle-icon {
+  font-size: 3rem;
+  transition: transform 0.3s ease;
+}
+
+.tpg-puzzle-unlocked .tpg-puzzle-icon {
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.tpg-puzzle-check {
+  font-size: 1.2rem;
+}
+
+.tpg-puzzle-merge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+}
+
+.tpg-puzzle-plus {
+  font-size: 3rem;
+  font-weight: 300;
+  color: #94a3b8;
+}
+
+.tpg-merge-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+  white-space: nowrap;
+}
+
+.tpg-merge-btn:hover {
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.5);
+}
+
+/* Help Notification */
+.tpg-help-notification {
+  max-width: 1400px;
+  margin: 0 auto 0.5rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* New cooperation styles */
+.tpg-encourage-btn {
+  background: #fef3c7;
+  border: 2px solid #fbbf24;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tpg-encourage-btn:hover {
+  background: #fde68a;
+  transform: scale(1.1);
+}
+
+.tpg-team-combo {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #92400e;
+  margin-left: 0.5rem;
+}
+
+/* Shared Progress Bar */
+.tpg-shared-progress {
+  margin-bottom: 1rem;
+}
+
+.tpg-shared-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.tpg-shared-percent {
+  color: #06b6d4;
+}
+
+.tpg-shared-bar {
+  height: 20px;
+  background: linear-gradient(90deg, #e0f2fe 0%, #ede9fe 100%);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tpg-shared-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4 0%, #8b5cf6 100%);
+  transition: width 0.5s ease;
+  border-radius: 10px;
+}
+
+.tpg-milestone {
+  text-align: center;
+  font-weight: 700;
+  color: #8b5cf6;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .tpg-header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .tpg-progress-item {
+    grid-template-columns: 80px 1fr 50px;
+  }
+
+  .tpg-answer-section {
+    flex-direction: column;
+  }
+
+  .tpg-puzzle-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tpg-puzzle-piece {
+    min-width: 100px;
+    padding: 1rem 1.5rem;
+  }
+
+  .tpg-puzzle-plus {
+    display: none;
+  }
+}

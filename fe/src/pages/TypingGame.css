@@ -1,0 +1,354 @@
+.typing-session-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 30px;
+}
+
+.typing-loading-state {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 24px;
+    text-align: center;
+    color: #6b7280;
+    font-weight: 700;
+}
+
+.typing-session-shell {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    margin-bottom: 18px;
+}
+
+.typing-session-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.typing-progress-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #374151;
+}
+
+.typing-lives {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.life-heart {
+    font-size: 15px;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.life-heart.alive {
+    color: #f43f5e;
+}
+
+.life-heart.lost {
+    color: #d1d5db;
+}
+
+.typing-lives.low-life .life-heart.alive {
+    color: transparent;
+    -webkit-text-stroke: 1.2px #f43f5e;
+}
+
+.typing-time-track {
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.typing-time-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.08s linear, background-color 0.3s ease;
+}
+
+.typing-time-fill.high {
+    background: #60a5fa;
+}
+
+.typing-time-fill.mid {
+    background: #fbbf24;
+}
+
+.typing-time-fill.low {
+    background: #f59e0b;
+}
+
+.typing-round-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.typing-word-card,
+.typing-input-card {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.typing-word-card {
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.typing-word-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #9ca3af;
+}
+
+.typing-word-card h1 {
+    margin: 0;
+    color: #111827;
+    font-size: 34px;
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+.typing-input-card {
+    padding: 18px 18px 16px;
+}
+
+.typing-input {
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid #d1d5db;
+    padding: 16px 14px;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    color: #1f2937;
+}
+
+.typing-input::placeholder {
+    color: #9ca3af;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.typing-input:focus {
+    border-color: #60a5fa;
+}
+
+.typing-input-correct {
+    border-color: #22c55e;
+    background: #f0fdf4;
+}
+
+.typing-input-incorrect {
+    border-color: #fb7185;
+    background: #fff1f2;
+}
+
+.typing-input-timeout {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.typing-check-btn {
+    margin-top: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 0 #4338ca;
+}
+
+.typing-check-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+}
+
+.typing-check-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+.typing-feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.typing-feedback-correct {
+    color: #166534;
+}
+
+.typing-feedback-incorrect {
+    color: #9f1239;
+}
+
+.typing-feedback-timeout {
+    color: #92400e;
+}
+
+.typing-session-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.typing-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.typing-btn-primary {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.typing-btn-secondary {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.typing-btn-ghost {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.typing-session-end-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px;
+}
+
+.typing-session-end-card {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 24px 22px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.typing-session-end-card h1 {
+    margin: 0 0 10px;
+    color: #111827;
+    font-size: 28px;
+}
+
+.typing-session-end-card p {
+    margin: 0 0 8px;
+    color: #4b5563;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.typing-end-note {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.typing-end-stats {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.typing-end-stats span {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+}
+
+.typing-saving-result,
+.typing-reward-note {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b7280;
+}
+
+.typing-reward-note {
+    color: #a16207;
+}
+
+.typing-end-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.typing-fade-in {
+    animation: typingFadeIn 0.28s ease-out;
+}
+
+@keyframes typingFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 640px) {
+    .typing-session-wrap {
+        padding: 18px 14px 24px;
+    }
+
+    .typing-word-card h1 {
+        font-size: 28px;
+    }
+
+    .typing-input {
+        font-size: 19px;
+        padding: 14px 12px;
+    }
+
+    .typing-session-footer {
+        justify-content: stretch;
+    }
+
+    .typing-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .typing-end-actions .typing-btn {
+        width: 100%;
+    }
+}

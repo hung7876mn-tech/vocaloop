@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: du-an-xam-be
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_SYNCHRONIZE
+        value: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: du-an-xam-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: du-an-xam-db
+          property: port
+      - key: DB_USERNAME
+        fromDatabase:
+          name: du-an-xam-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: du-an-xam-db
+          property: password
+      - key: DB_DATABASE
+        fromDatabase:
+          name: du-an-xam-db
+          property: database
+      - key: MEGALLM_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+
+databases:
+  - name: du-an-xam-db
+    databaseName: vocabulary_db
+    user: vocabulary_user
+    plan: free

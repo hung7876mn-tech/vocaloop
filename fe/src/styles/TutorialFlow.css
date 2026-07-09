@@ -1,0 +1,341 @@
+/* ==============================================
+   ONBOARDING TUTORIAL FLOW — CSS
+   Spotlight overlay, step indicators, 
+   highlight pulse, skip button, progress bar.
+   ============================================== */
+
+/* ─── Full-screen overlay (darkens everything except spotlight) ─── */
+.tutorial-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.tutorial-overlay.active {
+    pointer-events: auto;
+}
+
+/* ─── Spotlight cutout (highlights target element) ─── */
+.tutorial-spotlight {
+    position: fixed;
+    z-index: 9999;
+    border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+}
+
+.tutorial-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 22px;
+    border: 3px solid rgba(0, 205, 156, 0.8);
+    animation: tutorial-spotlight-pulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes tutorial-spotlight-pulse {
+
+    0%,
+    100% {
+        border-color: rgba(0, 205, 156, 0.5);
+        box-shadow: 0 0 10px rgba(0, 205, 156, 0.2);
+    }
+
+    50% {
+        border-color: rgba(0, 205, 156, 1);
+        box-shadow: 0 0 25px rgba(0, 205, 156, 0.5);
+    }
+}
+
+/* ─── Progress bar at top ─── */
+.tutorial-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 10005;
+    overflow: hidden;
+}
+
+.tutorial-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00cd9c, #58cc02);
+    border-radius: 0 4px 4px 0;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Next controls ─── */
+.tutorial-controls {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 10005;
+    align-items: center;
+}
+
+.tutorial-next-btn {
+    background: linear-gradient(135deg, #00cd9c 0%, #00b887 100%);
+    color: #fff !important;
+    border: none;
+    padding: 14px 42px;
+    border-radius: 99px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 24px rgba(0, 205, 156, 0.4);
+    pointer-events: auto !important;
+    animation: tutorial-btn-pulse 2s infinite;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@keyframes tutorial-btn-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 8px 24px rgba(0, 205, 156, 0.4);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 12px 32px rgba(0, 205, 156, 0.6);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 8px 24px rgba(0, 205, 156, 0.4);
+    }
+}
+
+.tutorial-next-btn:hover {
+    transform: translateY(-2px) scale(1.08);
+    background: linear-gradient(135deg, #00dba6 0%, #00ca94 100%);
+    box-shadow: 0 14px 40px rgba(0, 205, 156, 0.55);
+}
+
+.tutorial-next-btn:active {
+    transform: translateY(1px) scale(0.96);
+}
+
+/* ─── Step counter badge ─── */
+.tutorial-step-badge {
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Highlight glow on target element ─── */
+.tutorial-highlight {
+    animation: tutorial-element-glow 2s ease-in-out infinite !important;
+    position: relative;
+    z-index: 9999 !important;
+    pointer-events: none !important;
+}
+
+@keyframes tutorial-element-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 205, 156, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 30px 6px rgba(0, 205, 156, 0.4);
+    }
+}
+
+/* ─── Built-in Tutorial Speech Bubble ─── */
+.tutorial-speech-bubble {
+    position: fixed;
+    z-index: 10002;
+    background: rgba(255, 255, 255, 0.94);
+    color: #111827;
+    padding: 18px 24px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    max-width: 360px;
+    min-width: 160px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25),
+        0 4px 12px rgba(0, 0, 0, 0.1);
+    white-space: pre-line;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: tutorial-speech-pop 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes tutorial-speech-pop {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Variant triangles (pointers) */
+.tutorial-speech-right::before,
+.tutorial-speech-above::after,
+.tutorial-speech-below::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.tutorial-speech-right::before {
+    top: 50%;
+    left: -8px;
+    transform: translateY(-50%) rotate(45deg);
+    border-right: none;
+    border-top: none;
+}
+
+.tutorial-speech-above::after {
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    border-left: none;
+    border-top: none;
+}
+
+.tutorial-speech-below::before {
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    border-right: none;
+    border-bottom: none;
+}
+
+.tutorial-speech-center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 420px;
+    text-align: center;
+    font-size: 18px;
+    padding: 32px 40px;
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Exit animation ─── */
+.tutorial-exiting {
+    animation: tutorial-fade-out 0.5s ease-in forwards;
+}
+
+@keyframes tutorial-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* ─── Bubbles celebration effect ─── */
+.tutorial-bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 10003;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.tutorial-bubble {
+    position: absolute;
+    bottom: -20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: tutorial-bubble-rise 3s ease-out forwards;
+}
+
+@keyframes tutorial-bubble-rise {
+    0% {
+        opacity: 0.7;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(0.3);
+    }
+}
+
+.tutorial-bubble:nth-child(1) {
+    left: 10%;
+    background: rgba(0, 205, 156, 0.5);
+    animation-delay: 0s;
+}
+
+.tutorial-bubble:nth-child(2) {
+    left: 25%;
+    background: rgba(88, 204, 2, 0.5);
+    animation-delay: 0.2s;
+}
+
+.tutorial-bubble:nth-child(3) {
+    left: 40%;
+    background: rgba(251, 191, 36, 0.5);
+    animation-delay: 0.4s;
+}
+
+.tutorial-bubble:nth-child(4) {
+    left: 55%;
+    background: rgba(0, 205, 156, 0.4);
+    animation-delay: 0.1s;
+}
+
+.tutorial-bubble:nth-child(5) {
+    left: 70%;
+    background: rgba(88, 204, 2, 0.4);
+    animation-delay: 0.3s;
+}
+
+.tutorial-bubble:nth-child(6) {
+    left: 85%;
+    background: rgba(206, 130, 255, 0.4);
+    animation-delay: 0.5s;
+}
+
+.tutorial-bubble:nth-child(7) {
+    left: 15%;
+    background: rgba(28, 176, 246, 0.5);
+    animation-delay: 0.15s;
+}
+
+.tutorial-bubble:nth-child(8) {
+    left: 50%;
+    background: rgba(255, 200, 0, 0.5);
+    animation-delay: 0.35s;
+}

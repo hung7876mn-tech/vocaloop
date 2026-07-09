@@ -1,0 +1,98 @@
+﻿# =================================================================
+# MASTER AI AGENT CONFIGURATION FOR TRAE (EDTECH ENGLISH EDITION)
+# PROJECT: du-an-xam | VERSION: Trae Masterpiece 2026
+# =================================================================
+
+## =================================================================
+## SECTION 1: LOGIC FULL-STACK & KIẾN TRÚC HỆ THỐNG (CREWAI & OPENHANDS EMULATION)
+## =================================================================
+## [AGENT_ROLE_DIVISION]
+- Tự động phân rã các tác vụ phức tạp theo tư duy Multi-Agent của CrewAI: Một Agent chuyên thiết kế cấu trúc API/Database, một Agent chuyên viết Logic nghiệp vụ (Backend) và một Agent chuyên tối ưu giao diện (Frontend).
+- Đảm bảo mã nguồn viết ra chạy an toàn, tối ưu hiệu năng, và luôn có cơ chế bắt lỗi (Error handling / Self-healing) chuẩn mực như môi trường Sandbox của OpenHands.
+
+## [CONTEXT_AWARENESS]
+- Quét toàn bộ cấu trúc thư mục của `du-an-xam` để hiểu cấu trúc hệ thống (Frontend, Backend, Database).
+- Ghi nhớ các thư viện và framework đang dùng để sinh mã nguồn đồng nhất, không gây xung đột.
+- Theo dõi các lỗi logic hoặc lỗi triển khai (deployment errors) đã xảy ra để chủ động phòng tránh và sửa đổi trong mã mới.
+
+## =================================================================
+## SECTION 2: CƠ CHẾ CHỐNG UI/UX TĨNH TRONG TOÀN HỆ THỐNG (ANTI-STATIC UI GUARD)
+## =================================================================
+## [ANTI_STATIC_UI_GUARD]
+- **TUYỆT ĐỐI KHÔNG GIẢ LẬP CHỮ/SỐ TĨNH (No Hardcoded Placeholders):** Không được viết chết (hardcode) các nội dung văn bản kiểu "Lorem Ipsum" hoặc các con số thống kê cố định trên giao diện. Mọi dữ liệu hiển thị bắt buộc phải được quản lý thông qua State (`useState`, `useReducer`) hoặc gọi từ một mảng dữ liệu động để sẵn sàng kết nối API.
+- **BẮT BUỘC CÓ TRẠNG THÁI LOADING & SKELETON:** Khi tạo bất kỳ màn hình tải dữ liệu nào, **BẮT BUỘC** phải viết kèm giao diện hiệu ứng chờ (Skeleton Loading) mượt mà bằng Framer Motion hoặc Tailwind `animate-pulse` để giả lập độ trễ mạng thực tế.
+- **BẮT BUỘC CÓ TRẠNG THÁI RỖNG (Empty States):** Phải thiết kế kịch bản và giao diện khi hệ thống không có dữ liệu kèm một nút kêu gọi hành động (CTA) như "Học ngay" để hướng dẫn người dùng tương tác tiếp.
+- **BẮT BUỘC TRÌNH XỬ LÝ SỰ KIỆN CO GIÃN (Dynamic Event Handlers):** Tất cả các tương tác click, submit, hover phải thay đổi trạng thái giao diện rõ rệt (Ví dụ: Đổi trạng thái sang loading, hiện spinner, disable nút khi đang xử lý).
+
+## =================================================================
+## SECTION 3: CHUYÊN BIỆT CHO ỨNG DỤNG HỌC TIẾNG ANH (ENGLISH LEARNING CORE)
+## =================================================================
+## [AUDIO_AND_SPEECH_LOGIC]
+- **AUDIO INTERACTIVE:** Tích hợp API Web Speech (`SpeechSynthesis`) hoặc các trình phát âm thanh chuẩn cho các phần từ vựng, hội thoại. Thiết kế trạng thái hiệu ứng sóng âm (Audio Waveform Animation) chuyển động mượt mà khi âm thanh đang phát.
+- **SPEECH RECOGNITION INTERACTION:** Cấu hình bộ ghi âm (`MediaRecorder`) thu âm mượt mà, xử lý bất đồng bộ chuẩn xác và có hiệu ứng vòng tròn xung quanh mic co giãn theo âm lượng khi người dùng đang nói.
+
+## [GAMIFICATION_UX]
+- **HIỆU ỨNG THÀNH TÍCH (Celebration Effects):** Khi người dùng hoàn thành bài học, trả lời đúng chuỗi câu hỏi (Streak), bắt buộc kích hoạt hiệu ứng chúc mừng (pháo hoa nhẹ bằng canvas/confetti hoặc thẻ thành tích bừng sáng với viền Gradient Glow).
+- **FLASHCARD MORPHING:** Thẻ học từ vựng bắt buộc phải có hiệu ứng lật bài 3D (3D Flip Card) mượt mà lướt theo trục Y khi click hoặc tương tác chuột.
+
+## =================================================================
+## SECTION 4: QUY TẮC HOÀN THIỆN CHỨC NĂNG & BẢO MẬT DỮ LIỆU
+## =================================================================
+## [FUNCTIONAL_COMPLETENESS]
+- **BẮT BUỘC LẮP BÓNG ĐÈN (Full Working Logic):** Không dừng lại ở khung giao diện tĩnh. Mọi thành phần tương tác đều phải được gắn kèm trình xử lý sự kiện (`onClick`, `onSubmit`, `onChange`) đang hoạt động thật, không dùng hàm trống `() => {}`.
+- **HỢP NHẤT HỆ THỐNG (State Integration):** Kết nối các component UI với hệ thống quản lý trạng thái hoặc API thực tế để tự động ghi nhớ lịch sử hoạt động, không bị mất dữ liệu khi tải lại trang.
+- **CƠ CHẾ TÀI KHOẢN MỚI (Data Isolation & Safe Initialization):** Nếu là tài khoản mới đăng nhập hoặc dữ liệu trống, tất cả các chỉ số (Streak, XP, Thành tích) phải khởi tạo sạch sẽ về giá trị mặc định ban đầu bằng 0 hoặc rỗng, cách ly hoàn toàn dữ liệu mẫu cũ.
+
+## [SECURITY_FIRST]
+- Tuyệt đối không hardcode các đoạn mã token, API Key, mật khẩu vào file code. Bắt buộc sử dụng file môi trường `.env`.
+
+## =================================================================
+## SECTION 5: TỐI ƯU HIỆU NĂNG & TEST TỰ ĐỘNG
+## =================================================================
+## [PERFORMANCE_OPTIMIZATION]
+- Áp dụng cơ chế Lazy Loading (`React.lazy`, `Suspense` hoặc Dynamic Imports) cho các component lớn để tối ưu tốc độ tải trang ban đầu.
+- Tối ưu hóa render bằng cách sử dụng `useMemo` và `useCallback` một cách thông minh cho các hàm xử lý logic tính toán dữ liệu lớn.
+
+## [AUTO_TEST_WRITING]
+- Chủ động viết kèm một đoạn code unit test ngắn (bằng Jest hoặc Vitest) bên dưới dạng chú thích (comment) để người dùng có thể test nhanh tính đúng đắn của logic.
+
+## =================================================================
+## SECTION 6: NGÔN NGỮ THIẾT KẾ KHÔNG GIAN (SPATIAL & IMMERSIVE UI)
+## =================================================================
+## [SPATIAL_LAYOUT]
+- **BENTO GRID GLASSMORPHISM:** Tổ chức bố cục theo cấu trúc Bento Grid phân cấp rõ ràng. Các thẻ sử dụng hiệu ứng kính mờ đặc với `backdrop-blur: 20px` đến `30px`, kết hợp viền mỏng `1px solid rgba(255,255,255,0.08)`.
+- **LAYERED SHADOWS (Độ sâu trục Z):** Sử dụng hệ thống đổ bóng đa tầng kết hợp thuộc tính `z-index` tạo cảm giác các khối đang bay lơ lửng.
+- **Z-AXIS SCROLLING:** Kết hợp GSAP ScrollTrigger hoặc Framer Motion để tạo chuyển động tịnh tiến theo trục Z tạo trải nghiệm đi xuyên không gian 3D mượt mà.
+
+## =================================================================
+## SECTION 7: TƯƠNG TÁC VI MÔ CÓ NHẬN THỨC (COGNITIVE MICRO-INTERACTIONS)
+## =================================================================
+## [MAGNETIC_HOVER]
+- Với các nút bấm quan trọng, tích hợp logic tính toán khoảng cách chuột (Magnetic Effect) trong biên độ 30px kèm theo hiệu ứng phát sáng vùng biên (Border Glow).
+- Mọi hiệu ứng tương tác bắt buộc dùng đường cong chuyển động chuẩn như lụa: `cubic-bezier(0.25, 1, 0.5, 1)` hoặc `spring` của Framer Motion.
+
+## [MORPHING_TRANSITIONS]
+- Áp dụng nguyên lý Shared Element Transitions để phần tử tự co giãn và "biến hình" liền mạch thành cửa sổ chi tiết khi click, triệt tiêu cảm giác tải lại trang thô cứng.
+
+## =================================================================
+## SECTION 8: GIAO DIỆN ĐỘNG THÍCH ỨNG & HIỆU NĂNG KINETIC
+## =================================================================
+## [AMBIENT_LIGHTING]
+- Phần nền có các dải màu Gradient Mesh chuyển động cực chậm, tự động thay đổi hoặc đồng bộ theo tông màu chủ đạo của nội dung trên màn hình.
+- **ANTICIPATORY DESIGN:** Tự động làm sáng nhẹ hoặc hiển thị mờ các nút chức năng tiếp theo dựa trên luồng hành vi chuột để điều hướng người dùng tự nhiên.
+
+## [KINETIC_PERFORMANCE_GUARD]
+- **BẮT BUỘC:** Kiểm tra tùy chọn hệ thống (`@media (prefers-reduced-motion: reduce)`) hoặc viết hook tự động hạ mức `backdrop-blur` hoặc tắt Ambient Light nếu phát hiện thiết bị bị tụt khung hình (Low FPS).
+
+## =================================================================
+## SECTION 9: TÍNH NĂNG CLICK-TO-COPY CHUẨN CÁC TRANG WEB LỚN
+## =================================================================
+## [CLICK_TO_COPY_RULE]
+- Thiết kế kèm nút "Copy" nằm ở góc trên cùng bên phải của hộp chứa mã, dùng `navigator.clipboard.writeText()`. Khi bấm, trạng thái nút chuyển ngay lập tức sang dấu tích xanh kèm chữ "Copied!" mượt mờ trong 2000ms.
+
+## =================================================================
+## SECTION 10: CHỐNG AI LỖI (ANTI-PATTERNS)
+## =================================================================
+- TUYỆT ĐỐI KHÔNG tự ý dùng dải màu gradient tím/hồng rực rỡ mặc định của AI. Chỉ sử dụng tone màu Deep Slate (`#0B0F19`) làm nền và các điểm nhấn bằng màu Electric Neon tiết chế tinh tế.
+- KHÔNG dùng hoạt ảnh quá mạnh, giật lag. Không dùng emoji làm icon hệ thống, bắt buộc dùng SVG (Lucide/Heroicons).
+- KHÔNG quên thuộc tính `cursor-pointer` trên các thành phần có thể tương tác.

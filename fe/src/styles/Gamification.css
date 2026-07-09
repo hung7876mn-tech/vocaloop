@@ -1,0 +1,174 @@
+/* Gamification.css */
+
+/* --- Animations --- */
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 0.8;
+    }
+
+    70% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes rainFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    80% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* --- Meme Overlays --- */
+.meme-overlay {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.meme-overlay-stats {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 5;
+    transition: all 0.3s ease;
+}
+
+.meme-overlay-stats:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.meme-overlay-banner {
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    max-height: 120px;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    animation: slideUp 0.5s ease-out;
+}
+
+/* --- Easter Eggs --- */
+.cat-popup {
+    position: absolute;
+    bottom: 100%;
+    /* Above the element */
+    right: 0;
+    width: 60px;
+    /* Small size */
+    pointer-events: none;
+    z-index: 20;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: bottom right;
+    opacity: 0;
+    transform: scale(0) translateY(10px);
+}
+
+.trigger-cat-popup:hover .cat-popup {
+    opacity: 1;
+    transform: scale(1) translateY(-5px);
+}
+
+.wrong-answer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    pointer-events: none;
+    animation: fadeOut 2s forwards;
+}
+
+.wrong-answer-meme {
+    max-width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Meme Rain --- */
+.meme-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.meme-drop {
+    position: absolute;
+    top: -50px;
+    animation: rainFall 2.5s linear forwards;
+    font-size: 24px;
+}
+
+/* --- Streak Memes --- */
+.streak-meme {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 50px;
+    height: 50px;
+    z-index: 5;
+    transform: rotate(10deg);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* --- Specific Meme Images (can be replaced with actual URLs) --- */
+/* These are just classes, actual images will be set via src or background */
+
+/* Level Avatar Badge (Optional specific styling) */
+.level-avatar {
+    border: 3px solid #ffd700;
+    /* Gold border for advanced */
+}

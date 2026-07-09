@@ -1,0 +1,23 @@
+﻿{
+  "folders": [
+    {
+      "name": "FE - Frontend",
+      "path": "fe"
+    },
+    {
+      "name": "BE - Backend",
+      "path": "be"
+    },
+    {
+      "name": "MAIN - Shared",
+      "path": "main"
+    }
+  ],
+  "settings": {
+    "terminal.integrated.cwd": "D:\\Downloads\\du-an-xam",
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true
+    }
+  }
+}

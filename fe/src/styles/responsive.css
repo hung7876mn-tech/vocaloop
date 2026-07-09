@@ -1,0 +1,781 @@
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE CSS — VocabLoop
+   Mobile-first responsive styles
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Accessibility: Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ─── Sidebar Overlay ─── */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ─── Mobile Sidebar Drawer ─── */
+.sidebar.sidebar-mobile {
+    transform: translateX(-100%);
+    z-index: 1000;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    box-shadow: none;
+}
+
+.sidebar.sidebar-mobile.sidebar-open {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ─── Hamburger Button ─── */
+.hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #374151;
+    transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hamburger-btn:hover {
+    background: #f3f4f6;
+}
+
+.hamburger-btn:active {
+    background: #e5e7eb;
+}
+
+/* ─── Mobile Bottom Navigation ─── */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 900;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: #9ca3af;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 12px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 64px;
+}
+
+.bottom-nav-item.active {
+    color: #00cd9c;
+}
+
+.bottom-nav-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.bottom-nav-label {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════
+   TABLET BREAKPOINT — max-width: 1024px
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+
+    /* Hide desktop sidebar, show mobile layout */
+    .app-layout {
+        display: block;
+    }
+
+    .main-container {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .main-content {
+        padding: 16px;
+        padding-bottom: 80px;
+        /* Space for bottom nav */
+    }
+
+    .main-header {
+        left: 0 !important;
+        width: 100% !important;
+        padding: 0 12px !important;
+    }
+
+    /* Dashboard grid adjustments */
+    .dashboard-header {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Vocabulary sets grid */
+    .sets-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+    }
+
+    /* Game select grid */
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+    }
+
+    /* Shop grid */
+    .shop-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+    }
+
+    /* Leaderboard adjustments */
+    .leaderboard-container {
+        padding: 16px;
+    }
+
+    /* Ponyo Studio — responsive panel */
+    .ponyo-studio-hub {
+        width: 90vw;
+        max-width: 480px;
+    }
+
+    .studio-mode-panel {
+        width: 95vw;
+        max-width: 720px;
+    }
+
+    /* GameResult modal */
+    .game-result-overlay .game-result-content {
+        width: 90vw;
+        max-width: 480px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   MOBILE BREAKPOINT — max-width: 768px
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 12px;
+        padding-bottom: 80px;
+    }
+
+    .main-header {
+        height: 56px !important;
+        padding: 0 8px !important;
+    }
+
+    /* Dashboard */
+    .dashboard-cards {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px;
+    }
+
+    /* Sets grid — 1 column on mobile */
+    .sets-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Game grid */
+    .game-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px;
+    }
+
+    /* Shop */
+    .shop-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px;
+    }
+
+    .shop-container {
+        padding: 12px !important;
+    }
+
+    /* Flashcard game */
+    .flashcard-card {
+        width: 100% !important;
+        height: 260px !important;
+    }
+
+    .flashcard-container {
+        padding: 12px !important;
+    }
+
+    /* Matching game */
+    .matching-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    /* Practice page */
+    .practice-container {
+        padding: 12px !important;
+    }
+
+    /* SRS Review */
+    .srs-review-container {
+        padding: 12px !important;
+    }
+
+    /* Vocabularies page */
+    .vocab-container {
+        padding: 12px !important;
+    }
+
+    .vocab-table th,
+    .vocab-table td {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+
+    /* Score conversion table */
+    .score-conversion-container {
+        padding: 12px !important;
+    }
+
+    /* History page */
+    .history-container {
+        padding: 12px !important;
+    }
+
+    /* Generic cards */
+    .card,
+    .stat-card,
+    .action-card {
+        padding: 14px !important;
+    }
+
+    /* Ponyo Studio */
+    .ponyo-studio-hub {
+        width: 95vw;
+        max-width: 420px;
+        border-radius: 20px;
+    }
+
+    .studio-mode-panel {
+        width: 100vw;
+        max-width: 100vw;
+        max-height: 100vh;
+        border-radius: 0;
+        height: 100vh;
+    }
+
+    .studio-hub-stats {
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    .studio-stat {
+        padding: 10px;
+    }
+
+    .studio-stat-num {
+        font-size: 20px;
+    }
+
+    .studio-mode-grid {
+        padding: 0 16px 16px;
+    }
+
+    .studio-hub-header {
+        padding: 20px 16px 0;
+    }
+
+    /* Mode Body adjustments */
+    .mode-body {
+        padding: 16px;
+    }
+
+    .mode-header {
+        padding: 14px 16px;
+    }
+
+    .mode-footer {
+        padding: 12px 16px;
+    }
+
+    /* Chat interface */
+    .conversation-chat {
+        height: 60vh;
+    }
+
+    .chat-messages {
+        padding: 12px 16px;
+    }
+
+    .chat-message {
+        max-width: 90%;
+    }
+
+    /* Speaking mode */
+    .speaking-question-card {
+        padding: 16px;
+    }
+
+    .speaking-question-text {
+        font-size: 17px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   SMALL MOBILE — max-width: 480px
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 8px;
+        padding-bottom: 76px;
+    }
+
+    /* Dashboard cards — single column */
+    .dashboard-cards {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Game grid — single column */
+    .game-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Shop — single column */
+    .shop-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Quick actions — 2 columns still */
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Modal sizing */
+    .modal-content,
+    .user-profile-modal {
+        width: 95vw !important;
+        max-width: 95vw !important;
+        margin: 8px;
+    }
+
+    /* Vocabulary table — hide extra columns */
+    .vocab-table .hide-mobile {
+        display: none !important;
+    }
+
+    /* Matching game — tighter */
+    .matching-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px !important;
+    }
+
+    /* Page titles */
+    .page-title {
+        font-size: 20px !important;
+    }
+
+    .page-subtitle {
+        font-size: 13px !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   SAFE AREA (iPhone Notch/Dynamic Island)
+   ═══════════════════════════════════════════════════ */
+@supports (padding-top: env(safe-area-inset-top)) {
+    .main-header {
+        padding-top: env(safe-area-inset-top);
+    }
+
+    .mobile-bottom-nav {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .sidebar.sidebar-mobile {
+        padding-top: env(safe-area-inset-top);
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   TOUCH-FRIENDLY: Larger touch targets
+   ═══════════════════════════════════════════════════ */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Minimum 44x44px touch targets */
+    .nav-item,
+    .btn,
+    button {
+        min-height: 44px;
+    }
+
+    /* Remove hover effects that don't work on touch */
+    .nav-item:hover,
+    .card:hover,
+    .studio-mode-card:hover {
+        transform: none;
+    }
+
+    /* Card hover shadows — remove on touch */
+    .shop-card:hover,
+    .set-card:hover,
+    .game-card:hover {
+        transform: none;
+        box-shadow: inherit;
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   LANDSCAPE MOBILE
+   ═══════════════════════════════════════════════════ */
+@media (max-height: 500px) and (orientation: landscape) {
+    .mobile-bottom-nav {
+        height: 48px;
+    }
+
+    .bottom-nav-label {
+        display: none;
+    }
+
+    .bottom-nav-icon {
+        font-size: 20px;
+    }
+
+    .main-content {
+        padding-bottom: 56px;
+    }
+}
+
+/* --------------------------------------------------
+   Global Mobile Safety
+   -------------------------------------------------- */
+html,
+body,
+#root {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --------------------------------------------------
+   Header + Main Layout
+   -------------------------------------------------- */
+@media (max-width: 1024px) {
+    .main-header {
+        gap: 8px;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+    }
+
+    .header-right {
+        min-width: 0;
+        gap: 10px !important;
+    }
+
+    .header-user {
+        padding: 4px 8px;
+    }
+
+    .main-content {
+        padding: 14px;
+        padding-bottom: 84px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        height: 60px !important;
+        padding: 0 8px !important;
+    }
+
+    .header-right {
+        gap: 6px !important;
+    }
+
+    .header-stat {
+        font-size: 14px;
+        gap: 4px;
+    }
+
+    .header-stat.streak-container .stat-value {
+        font-size: 16px !important;
+    }
+
+    .header-stat.coins .coin-bubble {
+        padding: 4px 10px !important;
+        border-radius: 12px !important;
+        border-bottom-width: 3px !important;
+        gap: 6px !important;
+    }
+
+    .header-stat.coins .coin-value {
+        font-size: 13px !important;
+    }
+
+    .header-stat.coins svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .header-user {
+        background: transparent;
+        padding: 0;
+    }
+
+    .header-avatar {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-stat.coins {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------
+   Home Dashboard + Learning Path
+   -------------------------------------------------- */
+@media (max-width: 1024px) {
+    .welcome-banner .banner-content {
+        left: 20px !important;
+        bottom: 16px !important;
+        max-width: 72% !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .welcome-banner {
+        min-height: 180px;
+    }
+
+    .welcome-banner .banner-content {
+        left: 14px !important;
+        right: 14px !important;
+        bottom: 12px !important;
+        max-width: none !important;
+        align-items: flex-start !important;
+    }
+
+    .welcome-banner .banner-content h2 {
+        font-size: 22px !important;
+    }
+
+    .welcome-banner .banner-content p {
+        font-size: 13px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .streak-sidebar {
+        padding: 16px !important;
+    }
+
+    .streak-big-num {
+        font-size: 36px !important;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .pill-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 18px !important;
+    }
+}
+
+/* --------------------------------------------------
+   Vocabulary Sets
+   -------------------------------------------------- */
+@media (max-width: 768px) {
+    .header-content-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 28px;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+    }
+
+    .tabs-container {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-tab {
+        flex: 0 0 auto;
+    }
+
+    .sets-grid-modern {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+        padding-bottom: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vocabulary-sets-page {
+        padding: 12px !important;
+    }
+
+    .page-header-section {
+        padding: 16px !important;
+        border-radius: 20px !important;
+    }
+
+    .modal-header,
+    .modal-form {
+        padding: 20px !important;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse !important;
+    }
+
+    .btn-text-cancel,
+    .btn-primary-submit {
+        width: 100%;
+    }
+}
+
+/* --------------------------------------------------
+   Score Conversion
+   -------------------------------------------------- */
+@media (max-width: 900px) {
+    .score-conv-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .score-conv-table {
+        min-width: 680px;
+    }
+
+    .criteria-table {
+        min-width: 760px;
+    }
+}
+
+/* --------------------------------------------------
+   Onboarding Flow
+   -------------------------------------------------- */
+@media (max-width: 768px) {
+    .ob-card {
+        padding: 26px 20px 24px;
+        border-radius: 20px;
+    }
+
+    .ob-actions {
+        flex-direction: column-reverse;
+    }
+
+    .ob-btn-primary,
+    .ob-btn-ghost {
+        width: 100%;
+    }
+
+    .ob-select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .ob-level-grid,
+    .ob-plan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ob-header {
+        align-items: flex-start;
+    }
+}

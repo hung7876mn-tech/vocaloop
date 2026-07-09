@@ -1,0 +1,347 @@
+/* ============================================
+   MATCHING GAME — Dual Column Cognitive Matching
+   ============================================ */
+
+/* === HUD Bar === */
+.mg-hud {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+}
+
+.mg-hud-left,
+.mg-hud-right {
+    display: flex;
+    align-items: center;
+}
+
+.mg-timer {
+    font-size: 15px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.mg-lives {
+    display: flex;
+    gap: 2px;
+}
+
+.mg-heart {
+    font-size: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mg-heart.lost {
+    filter: grayscale(1);
+    opacity: 0.25;
+    transform: scale(0.75);
+}
+
+.mg-hud-center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 20px;
+}
+
+.mg-progress-bar {
+    flex: 1;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mg-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #58cc02, #46a302);
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mg-progress-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+}
+
+/* === Dual Column Board === */
+.mg-board {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
+    transition: all 0.3s ease;
+}
+
+.mg-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mg-column-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    padding: 0 8px 12px;
+    border-bottom: 2px solid #f1f5f9;
+    margin-bottom: 4px;
+}
+
+.mg-column-icon {
+    font-size: 18px;
+}
+
+/* === Cards === */
+.mg-card {
+    position: relative;
+    padding: 14px 18px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.mg-card:hover:not(.mg-card-matched) {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.15);
+}
+
+.mg-card-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.mg-card-check {
+    font-size: 16px;
+    color: #58cc02;
+    font-weight: 800;
+}
+
+/* Selected State */
+.mg-card-selected {
+    border-color: #3b82f6;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 4px 14px rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.mg-card-selected .mg-card-text {
+    color: #1d4ed8;
+}
+
+/* Matched State */
+.mg-card-matched {
+    border-color: #86efac;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    cursor: default;
+    opacity: 0.65;
+    transform: scale(0.97);
+    animation: mgMatchPop 0.35s ease-out;
+}
+
+.mg-card-matched .mg-card-text {
+    color: #16a34a;
+    text-decoration: line-through;
+    text-decoration-color: rgba(22, 163, 74, 0.3);
+}
+
+/* Wrong State */
+.mg-card-wrong {
+    border-color: #fca5a5;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    animation: mgShake 0.45s ease-in-out;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.mg-card-wrong .mg-card-text {
+    color: #dc2626;
+}
+
+@keyframes mgShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes mgMatchPop {
+    0% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.97);
+        opacity: 0.65;
+    }
+}
+
+/* === Divider === */
+.mg-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 40px 0;
+}
+
+.mg-divider-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, transparent, #cbd5e1, transparent);
+}
+
+.mg-divider-icon {
+    font-size: 14px;
+    color: #94a3b8;
+    background: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+/* === Footer === */
+.mg-footer {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 0 8px;
+}
+
+.mg-btn-secondary {
+    background: none;
+    border: 2px solid #e2e8f0;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mg-btn-secondary:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+    color: #475569;
+}
+
+.mg-score {
+    font-size: 15px;
+    font-weight: 700;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 12px;
+}
+
+.mg-instruction {
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .mg-board {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .mg-divider {
+        flex-direction: row;
+        padding: 0 16px;
+    }
+
+    .mg-divider-line {
+        width: auto;
+        height: 2px;
+        flex: 1;
+    }
+
+    .mg-hud {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    .mg-hud-center {
+        order: 3;
+        width: 100%;
+        margin: 4px 0 0;
+    }
+
+    .mg-card {
+        padding: 12px 14px;
+    }
+
+    .mg-card-text {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Du_an_xam",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix FE run build",
+    "dev": "npm --prefix FE run dev",
+    "preview": "npm --prefix FE run preview"
+  }
+}
